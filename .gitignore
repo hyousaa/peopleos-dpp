@@ -1,0 +1,21 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Local build / tooling artifacts
+node_modules/
+__pycache__/
+*.pyc
+
+# Environment and secrets — never commit
+.env
+.env.*
+*.local
+
+# Command Code session tooling
+.commandcode/

@@ -1,0 +1,91 @@
+# Project Manifest — the register of PeopleOS planning documents.
+#
+# Scripts (validate-metadata, check-traceability) read this file.
+# Keep it small and current.
+
+project:
+  name: "PeopleOS"
+  id_prefix: "PEOPLEOS"
+  product_types: [enterprise, web]
+  profile: enterprise
+  prd_mode: full
+  owner: "Rakha Yandra Putra"
+  created: 2026-11-26
+  planning_gate_target: 2026-12-10
+
+packages:
+  - enterprise
+
+# status: not-started | draft | in-review | approved | superseded | archived | not-applicable
+documents:
+  - { doc: decision-log, status: approved }
+  - { doc: glossary, status: approved }
+  - { doc: planning-readiness-review, status: in-review }
+  - { doc: assumption-map, status: approved }
+  - { doc: competitor-analysis, status: draft }
+  - { doc: market-research, status: draft }
+  - { doc: opportunity-assessment, status: draft }
+  - { doc: persona, status: approved }
+  - { doc: product-brief, status: approved }
+  - { doc: user-research, status: draft }
+  - { doc: business-model, status: draft }
+  - { doc: goals-and-metrics, status: approved }
+  - { doc: mvp-and-prioritization, status: approved }
+  - { doc: roadmap, status: approved }
+  - { doc: vision-and-value-proposition, status: approved }
+  - { doc: business-rules, status: approved }
+  - { doc: non-functional-requirements, status: approved }
+  - { doc: prd, status: approved }
+  - { doc: requirements-traceability-matrix, status: in-review }
+  - { doc: use-cases, status: approved }
+  - { doc: user-stories, status: approved }
+  - { doc: accessibility-and-responsive, status: draft }
+  - { doc: design-system, status: draft }
+  - { doc: information-architecture, status: approved }
+  - { doc: prototype-review, status: not-applicable }
+  - { doc: user-flow, status: approved }
+  - { doc: wireframe-spec, status: draft }
+  - { doc: adr, status: approved }
+  - { doc: api-specification, status: approved }
+  - { doc: architecture-overview, status: approved }
+  - { doc: authentication-authorization, status: approved }
+  - { doc: component-design, status: approved }
+  - { doc: data-model, status: approved }
+  - { doc: infrastructure-and-scalability, status: draft }
+  - { doc: integration-specification, status: draft }
+  - { doc: technology-stack, status: approved }
+  - { doc: communication-plan, status: draft }
+  - { doc: milestone-plan, status: approved }
+  - { doc: project-charter, status: approved }
+  - { doc: resource-plan, status: draft }
+  - { doc: risk-register, status: approved }
+  - { doc: sprint-planning, status: draft }
+  - { doc: wbs, status: draft }
+  - { doc: working-agreements, status: draft }
+  - { doc: performance-test-plan, status: draft }
+  - { doc: security-test-plan, status: draft }
+  - { doc: test-case, status: approved }
+  - { doc: test-data-management, status: draft }
+  - { doc: test-plan, status: approved }
+  - { doc: test-scenarios, status: approved }
+  - { doc: test-strategy, status: approved }
+  - { doc: uat-plan, status: draft }
+  - { doc: access-control-matrix, status: approved }
+  - { doc: compliance-assessment, status: draft }
+  - { doc: data-classification, status: approved }
+  - { doc: privacy-requirements, status: draft }
+  - { doc: security-requirements, status: approved }
+  - { doc: threat-model, status: approved }
+  - { doc: backup-and-recovery, status: draft }
+  - { doc: deployment-plan, status: draft }
+  - { doc: environment-strategy, status: draft }
+  - { doc: incident-management, status: draft }
+  - { doc: launch-and-support-plan, status: draft }
+  - { doc: maintenance-plan, status: draft }
+  - { doc: observability-strategy, status: draft }
+  - { doc: operational-readiness, status: draft }
+  - { doc: release-plan, status: draft }
+  - { doc: analytics-plan, status: draft }
+  - { doc: event-tracking-plan, status: draft }
+  - { doc: post-launch-review, status: draft }
+  - { doc: user-feedback-plan, status: draft }
