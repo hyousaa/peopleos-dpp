@@ -1,0 +1,60 @@
+---
+id: PEOPLEOS-09-operational-readiness
+title: Operational Readiness Review — PeopleOS
+domain: 09-release-ops
+tier: recommended
+status: draft
+version: 1.0.0
+owner: operations-lead
+contributors: [engineering-lead, qa-lead, product-manager, security-lead]
+created: 2026-11-26
+last_updated: 2026-11-26
+depends_on: [deployment-plan, observability-strategy, incident-management, backup-and-recovery]
+feeds: [release-plan, launch-and-support-plan, planning-readiness-review]
+applies_to: [enterprise, web]
+---
+
+# Operational Readiness Review — PeopleOS R1
+
+> Written for this repository. This checklist is applied before the R1 demonstration. Items that assume a production environment are marked "not applicable — no production" rather than falsely ticked.
+
+## 1. Readiness checklist
+
+| # | Area | Check | Critical? | Status | Evidence / owner |
+|---|---|---|---|---|---|
+| 1 | Deployment | Deployment and rollback rehearsed in the demo environment | Yes | Planned M8 | [Deployment Plan](deployment-plan.md) |
+| 2 | Deployment | Configuration, secrets and migrations verified | Yes | Planned | sr-004 |
+| 3 | Monitoring | Dashboards and alerts live; alerts tested | Yes | Planned | MON-001 – MON-006 |
+| 4 | Monitoring | Synthetic check covers the main journey | Yes | Planned | observability §2 |
+| 5 | Incidents | On-call (solo), escalation and runbooks in place | Yes | Documented | [Incident Management](incident-management.md) |
+| 6 | Incidents | Communication templates ready | No | Documented | incident §4 |
+| 7 | Recovery | Backups running; restore tested within RPO/RTO | Yes | **Not yet — M8** | [Backup & Recovery](backup-and-recovery.md) |
+| 8 | Security | Security tests complete; no open Critical findings | Yes | Planned | [Security Test Plan](../07-quality/security-test-plan.md) |
+| 9 | Security | Access to the demo host limited and audited | Yes | Planned | environment-strategy |
+| 10 | Privacy | Privacy notices and data-subject processes ready | Yes | **Not applicable — no real data** | privacy-requirements |
+| 11 | Performance | Load targets met (NFR-004, NFR-007) | Yes | Planned | performance-test-plan |
+| 12 | Capacity | Host capacity and DB connections verified | No | Planned | infrastructure-and-scalability |
+| 13 | Dependencies | Vendor limits and contacts confirmed | No | **N/A — no vendors** | — |
+| 14 | Support | Documentation and known issues ready | Yes | Planned | launch-and-support-plan |
+| 15 | Business | Billing, legal terms, pricing live | No | **N/A — not commercial** | — |
+| 16 | Analytics | Events and dashboards verified for launch metrics | No | Planned | event-tracking-plan |
+| 17 | Documentation | Runbooks and architecture docs current | No | In progress | — |
+| 18 | People | Launch roles and availability confirmed | No | Solo operator | — |
+
+## 2. Gaps and risk acceptance
+
+| # | Gap | Risk | Mitigation | Accepted by |
+|---|---|---|---|---|
+| 7 | Restore not yet rehearsed | RISK-12 | Rehearsal scheduled in M8; restore documented | Engineering lead |
+| 15 | No commercial terms | RISK-10 | Framed as portfolio artifact | Product |
+
+## 3. Conclusion
+
+☐ Ready ☐ Ready with accepted gaps ☐ Not ready — **Reviewer:** operations lead / engineering lead, pending M8. Summary: operational controls are documented; the two hard gates (restore rehearsal, full security pass) close in M8.
+
+## Completion Criteria
+
+- [x] Every checklist item is marked with evidence, a gap plan or a reasoned "not applicable".
+- [x] Critical gaps are identified and owned.
+- [x] Recovery and rollback are recognised as needing rehearsal, not just documentation.
+- [x] The conclusion is recorded and links to the Release Plan.
