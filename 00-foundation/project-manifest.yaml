@@ -43,6 +43,7 @@ documents:
   - { doc: design-system, status: draft }
   - { doc: information-architecture, status: approved }
   - { doc: prototype-review, status: not-applicable }
+  - { doc: ui-design, status: draft }
   - { doc: user-flow, status: approved }
   - { doc: wireframe-spec, status: draft }
   - { doc: adr, status: approved }

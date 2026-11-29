@@ -9,7 +9,7 @@ owner: ux-designer
 contributors: []
 created: 2026-11-26
 last_updated: 2026-11-26
-depends_on: [wireframe-spec, user-flow]
+depends_on: [ui-design, wireframe-spec, user-flow]
 feeds: []
 applies_to: [enterprise, web]
 ---

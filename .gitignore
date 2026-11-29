@@ -19,3 +19,6 @@ __pycache__/
 
 # Command Code session tooling
 .commandcode/
+
+# Generated exports (PDFs are force-added deliberately)
+exports/
