@@ -4,11 +4,11 @@ title: Test Scenarios — PeopleOS
 domain: 07-quality
 tier: recommended
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: qa-lead
 contributors: [business-analyst, engineering-lead, product-manager]
 created: 2026-11-26
-last_updated: 2026-11-26
+last_updated: 2026-12-02
 depends_on: [user-stories, business-rules, non-functional-requirements, test-strategy]
 feeds: [test-case, test-plan, requirements-traceability-matrix, uat-plan]
 applies_to: [enterprise, web]
@@ -45,6 +45,7 @@ One row per verifiable behaviour, derived from acceptance criteria (`AC-`), busi
 | TS-018 | Cancelling approved leave writes a reversal, never an edit | BR-030 | An approved leave | A reversal transaction offsets the debit; original rows are unchanged | F | Must | Auto |
 | TS-019 | Leave overlap and organisation-tree depth behave correctly | AC-007.1, AC-007.2, AC-008.1, AC-008.2, AC-021.3, BR-031 | Approved leave exists; deep org tree | Overlapping request rejected; manager assignment audited; tree renders depth > 2; unauthorised tree returns 403 | F | Must | Auto |
 | TS-020 | Passwords are stored only as Argon2id hashes with per-user salt | NFR-001 | A newly created user | Storage holds no reversible form; hash parameters recorded; verification succeeds with plaintext absent | NF | Must | Auto |
+| TS-021 | Organisation administration rejects duplicates and unsafe deletion | AC-005.2, AC-005.3, AC-006.2 | Two departments in tenant A, one with an active employee | Duplicate name returns 409 with `DEPARTMENT_EXISTS`; deleting the used department returns 409 with `DEPARTMENT_IN_USE` and leaves the record active; deleting a referenced position returns 409 | N | Must | Auto |
 
 ## 2. Non-functional scenarios
 
@@ -68,7 +69,7 @@ Every acceptance criterion maps to at least one scenario above. Ranges are inclu
 | US-002 | AC-002.1 – AC-002.3 | TS-007 |
 | US-003 | AC-003.1 – AC-003.2 | TS-007 |
 | US-004 | AC-004.1 – AC-004.3 | TS-005, TS-007 |
-| US-005 | AC-005.1 – AC-005.4 | TS-001, TS-002 |
+| US-005 | AC-005.1 – AC-005.4 | TS-001, TS-002, TS-021 |
 | US-006 | AC-006.1 – AC-006.2 | TS-005 |
 | US-007 | AC-007.1 – AC-007.2 | TS-019 |
 | US-008 | AC-008.1 – AC-008.2 | TS-019 |

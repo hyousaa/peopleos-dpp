@@ -4,11 +4,11 @@ title: Test Cases — PeopleOS
 domain: 07-quality
 tier: recommended
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: qa-lead
 contributors: [engineering-lead, business-analyst]
 created: 2026-11-26
-last_updated: 2026-11-26
+last_updated: 2026-12-02
 depends_on: [test-scenarios, test-strategy]
 feeds: [test-plan, uat-plan, requirements-traceability-matrix]
 applies_to: [enterprise, web]
@@ -32,6 +32,7 @@ Step-by-step execution for scenarios that need a human or a scripted sequence th
 | TC-008 | Auditor reconstructs the approval chain | TS-013 | AC-018.1, AC-025.3 | Functional | Must | Manual |
 | TC-009 | Attempt to edit an audit record | TS-013 | AC-025.4, NFR-010 | Negative | Must | Manual |
 | TC-010 | Password hash representation check | TS-020 | NFR-001 | Non-functional | Must | Automated |
+| TC-011 | Create a duplicate department, then delete one with employees | TS-021 | AC-005.2, AC-005.3, AC-006.2 | Negative | Must | Manual |
 
 ## 2. Worked case — TC-005: two approvers decide the same task
 
