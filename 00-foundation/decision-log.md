@@ -4,11 +4,11 @@ title: Decision Log — PeopleOS
 domain: 00-foundation
 tier: mandatory
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: product-manager
 contributors: [architect, engineering-lead]
 created: 2026-11-26
-last_updated: 2026-11-26
+last_updated: 2026-12-02
 depends_on: [glossary]
 feeds: [adr, prd, mvp-and-prioritization, planning-readiness-review]
 applies_to: [enterprise, web]
@@ -41,6 +41,8 @@ Every document originating in source 2 carries this note in its body. Nothing fr
 | DEC-008 | 2026-11-26 | Leave balance is derived from append-only transactions, not a mutable counter column | Double-approval and concurrent approval produce wrong balances when a counter is updated in place | Never |
 | DEC-009 | 2026-11-26 | Success metrics are engineering goals for a portfolio artifact, not production claims | The product has no live enterprise customers; presenting targets as achieved results would be dishonest | Real usage data exists |
 | DEC-010 | 2026-11-26 | SSO/SAML, SCIM and formal compliance certification are future enterprise requirements | Claiming enterprise readiness without them would misrepresent the product; audit logging alone is not compliance | Enterprise pilot signed |
+| DEC-011 | 2026-12-02 | The Data Model specifies columns for all 24 tables, using the verified schema baseline | Leaving 20 tables to implementation-time invention made WI-002 choices untraceable; the migrated schema has passed 27 schema rules | A migration changes a column, which requires a new migration and a Data Model amendment |
+| DEC-012 | 2026-12-02 | Administrative capabilities get first-class endpoints (API-021 to API-037) | Must criteria for roles, permissions, tenant users, organisation and notifications had no contract; dev would have invented them mid-milestone | An endpoint is removed inside v1, which the API versioning rule already forbids |
 
 ## Open questions
 

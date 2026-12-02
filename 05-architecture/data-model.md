@@ -4,11 +4,11 @@ title: Data Model — PeopleOS
 domain: 05-architecture
 tier: mandatory
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: architect
 contributors: [business-analyst]
 created: 2026-11-26
-last_updated: 2026-11-26
+last_updated: 2026-12-02
 depends_on: [prd, business-rules, glossary]
 feeds: [api-specification, data-classification, test-data-management, privacy-requirements]
 applies_to: [enterprise, web]
@@ -85,6 +85,7 @@ erDiagram
 | department_id | uuid | fk departments, not null |
 | position_id | uuid | fk positions, not null |
 | manager_id | uuid | fk employees, nullable |
+| user_id | uuid | nullable, fk users, unique when set |
 | status | enum | pending_activation, active, inactive, terminated |
 | hired_on | date | not null |
 | deleted_at | timestamptz | nullable (soft delete) |
@@ -134,12 +135,225 @@ Unique `(instance_id, step_order)` plus the optimistic lock is what makes "exact
 
 `leave_balances.remaining` is a cached projection of the sum of transactions, rebuilt in the same transaction. The unique `idempotency_key` is what makes a repeated approval harmless (BR-028).
 
+### tenants
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk, default `gen_random_uuid()` |
+| name | text | not null |
+| created_at | timestamptz | not null, default now |
+
+### users
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk; unique `(tenant_id, id)` |
+| tenant_id | uuid | fk tenants, not null |
+| email | text | not null; unique `(tenant_id, lower(email))` |
+| password_hash | text | Argon2id string with parameters, never reversible |
+| state | enum | `account_state`: active, inactive, suspended; default active |
+| failed_logins | int | default 0 |
+| locked_until | timestamptz | nullable |
+| created_at / updated_at | timestamptz | not null, default now |
+
+### sessions
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk |
+| tenant_id | uuid | fk `(tenant_id, user_id)` to users |
+| user_id | uuid | as above; index `(tenant_id, user_id)` |
+| token_hash | bytea | unique; SHA-256 of the opaque 256-bit token, token never stored |
+| created_at / last_seen_at | timestamptz | not null, default now |
+| expires_at | timestamptz | not null, absolute lifetime 12 h |
+| ip | inet | nullable |
+
+### password_resets
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk |
+| tenant_id / user_id | uuid | fk `(tenant_id, user_id)` to users, cascade |
+| token_hash | bytea | unique; hashed single-use token |
+| expires_at | timestamptz | not null, 30 minutes |
+| used_at | timestamptz | nullable, set on use |
+| created_at | timestamptz | not null, default now |
+
+### roles
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk; unique `(tenant_id, id)` |
+| tenant_id | uuid | fk tenants, not null |
+| name | text | not null, unique `(tenant_id, name)` |
+| scope | enum | `permission_scope`: tenant, department, own |
+| is_system | boolean | default false |
+| created_at | timestamptz | not null, default now |
+
+### permissions
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk |
+| resource | text | not null, `resource:action` catalogue |
+| action | text | not null, unique `(resource, action)` |
+
+Permissions are global, not tenant data. The MVP catalogue is in [Authentication & Authorization](authentication-authorization.md#3-permission-catalogue-mvp).
+
+### role_permissions
+
+| Column | Type | Constraint |
+|---|---|---|
+| tenant_id | uuid | fk `(tenant_id, role_id)` to roles |
+| role_id | uuid | part of pk `(role_id, permission_id)` |
+| permission_id | uuid | fk permissions |
+
+### user_roles
+
+| Column | Type | Constraint |
+|---|---|---|
+| tenant_id | uuid | fk `(tenant_id, user_id)` and `(tenant_id, role_id)` |
+| user_id | uuid | part of pk `(user_id, role_id)` |
+| role_id | uuid | as above |
+
+### departments
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk; unique `(tenant_id, id)` |
+| tenant_id | uuid | fk tenants, not null |
+| name | text | not null; partial unique `(tenant_id, lower(name))` where not deleted |
+| parent_id | uuid | nullable, fk `(tenant_id, parent_id)` to departments |
+| deleted_at | timestamptz | nullable soft delete |
+
+### positions
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk; unique `(tenant_id, id)` |
+| tenant_id | uuid | fk tenants, not null |
+| title | text | not null; partial unique `(tenant_id, lower(title))` where not deleted |
+| deleted_at | timestamptz | nullable soft delete |
+
+### employment_histories
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk |
+| tenant_id / employee_id | uuid | fk `(tenant_id, employee_id)` to employees |
+| department_id | uuid | fk `(tenant_id, department_id)` to departments |
+| position_id | uuid | fk `(tenant_id, position_id)` to positions |
+| manager_id | uuid | nullable fk `(tenant_id, manager_id)` to employees |
+| status | enum | `employee_status` |
+| effective_from | date | not null; unique `(employee_id, effective_from)` |
+| effective_to | date | nullable, `>= effective_from` |
+
+### employee_changes
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk |
+| tenant_id / employee_id | uuid | fk `(tenant_id, employee_id)` to employees |
+| instance_id | uuid | nullable fk `(tenant_id, instance_id)` to workflow_instances |
+| field | text | not null |
+| old_value / new_value | jsonb | nullable; new value is not written before final approval |
+| applied_at | timestamptz | nullable |
+| created_at | timestamptz | not null, default now |
+
+### workflow_definitions
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk; unique `(tenant_id, id)` |
+| tenant_id | uuid | fk tenants, not null |
+| name | text | not null, unique `(tenant_id, name)` |
+| created_at | timestamptz | not null, default now |
+
+### workflow_versions
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk; unique `(tenant_id, id)` |
+| tenant_id / definition_id | uuid | fk `(tenant_id, definition_id)` to workflow_definitions |
+| version_number | int | not null, unique `(definition_id, version_number)` |
+| is_active | boolean | default false; at most one active per definition |
+| created_at | timestamptz | not null, default now |
+
+### workflow_steps
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk |
+| tenant_id / version_id | uuid | fk `(tenant_id, version_id)` to workflow_versions |
+| step_order | int | not null, `> 0`, unique `(version_id, step_order)` |
+| approver_rule | text | `manager` or `role:<name>`; interpreted by the engine |
+
+### approval_histories
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk |
+| tenant_id / task_id | uuid | fk `(tenant_id, task_id)` to approval_tasks |
+| actor_employee_id | uuid | fk `(tenant_id, actor_employee_id)` to employees |
+| decision | enum | `task_status` |
+| comment | text | nullable, required by US-017 for rejection |
+| decided_at | timestamptz | not null, default now |
+
+### leave_types
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk; unique `(tenant_id, id)` |
+| tenant_id | uuid | fk tenants, not null |
+| name | text | not null; partial unique `(tenant_id, lower(name))` where not deleted |
+| annual_days | numeric(5,2) | not null, `>= 0` |
+| deleted_at | timestamptz | nullable soft delete |
+
+### leave_balances
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk; unique `(tenant_id, id)` |
+| tenant_id / employee_id | uuid | fk `(tenant_id, employee_id)` to employees |
+| leave_type_id | uuid | fk `(tenant_id, leave_type_id)` to leave_types |
+| year | int | not null; unique `(employee_id, leave_type_id, year)` |
+| remaining | numeric(5,2) | not null, `>= 0`, cached projection of transactions |
+| version | int | default 0, optimistic lock |
+
+### notifications
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk |
+| tenant_id / user_id | uuid | fk `(tenant_id, user_id)` to users; index `(tenant_id, user_id, created_at desc)` |
+| kind | text | not null |
+| payload | jsonb | not null, default `{}` |
+| read_at | timestamptz | nullable |
+| archived_at | timestamptz | nullable |
+| created_at | timestamptz | not null, default now |
+
+### audit_logs
+
+| Column | Type | Constraint |
+|---|---|---|
+| id | uuid | pk |
+| tenant_id | uuid | fk tenants, not null; index `(tenant_id, occurred_at desc)` |
+| occurred_at | timestamptz | not null, default now |
+| actor_user_id | uuid | nullable |
+| action / entity_type | text | not null |
+| entity_id | uuid | nullable |
+| before_value / after_value | jsonb | nullable; never secrets or full documents |
+| request_id | text | nullable correlation id |
+| ip | inet | nullable |
+
+Every tenant-scoped parent exposes `UNIQUE (tenant_id, id)` so children reference it with a composite foreign key: a row cannot point at another tenant's parent (ADR-0003). The application role `peopleos_app` has no `UPDATE` or `DELETE` on `audit_logs` and `leave_transactions`; both tables are append-only to the application (ADR-0005, DEC-008).
+
 ## 5. Retention and deletion
 
 | Data | Behaviour |
 |---|---|
 | Employee record | Soft delete; never physically removed through the app |
-| Audit event | Never deleted through the app; partitioned by month |
+| Audit event | Never deleted through the app; monthly partitioning deferred until volume warrants it |
 | Session | Deleted on logout or expiry |
 | Notification | Retained; older than 180 days archived |
 | Leave transaction | Append-only |
@@ -152,5 +366,5 @@ Salary amounts, bank details, tax identifiers, attendance records, documents. No
 
 - [x] Every entity in the requirement set has a table.
 - [x] Isolation, history and idempotency are enforced by constraints where possible.
-- [x] Key tables list columns and constraints.
+- [x] All 24 tables list columns and constraints.
 - [x] Excluded data is named, with the reason.

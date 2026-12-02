@@ -4,11 +4,11 @@ title: API Specification — PeopleOS
 domain: 05-architecture
 tier: mandatory
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: architect
 contributors: [engineering-lead, qa-lead]
 created: 2026-11-26
-last_updated: 2026-11-26
+last_updated: 2026-12-02
 depends_on: [prd, business-rules, data-model]
 feeds: [test-plan, component-design, deployment-plan]
 applies_to: [enterprise, web]
@@ -56,7 +56,26 @@ REST over JSON, versioned in the path. The OpenAPI document generated from the c
 | API-017 | POST | `/workflow-definitions` | Create definition or version | `workflow:configure` |
 | API-018 | POST | `/workflow-definitions/{id}/versions/{v}/activate` | Activate a version | `workflow:configure` |
 | API-019 | GET | `/dashboard/summary` | Role-aware counts | role-dependent |
-| API-020 | GET | `/notifications` | Own notifications | authenticated |
+| API-020 | GET | `/notifications` | Own notifications, with `read_at` | authenticated |
+| API-021 | POST | `/roles` | Create a role in the caller's tenant | `role:create` |
+| API-022 | PATCH | `/roles/{id}` | Rename a role or set it inactive | `role:update` |
+| API-023 | DELETE | `/roles/{id}` | Delete an unused role; `409 ROLE_IN_USE` when assigned | `role:update` |
+| API-024 | PUT | `/roles/{id}/permissions` | Replace the permission set; `422 BR-INVALID-PERMISSION` for an unknown `resource:action` | `role:update` |
+| API-025 | GET | `/permissions` | Permission catalogue for role administration | `role:read` |
+| API-026 | GET | `/users` | Tenant users with status and roles | `user:read` |
+| API-027 | POST | `/users` | Create a user linked to an employee; `409 ACCOUNT_EXISTS` if one is active | `user:create` |
+| API-028 | PATCH | `/users/{id}` | Change status or roles; deactivation revokes sessions | `user:update` / `user:deactivate` |
+| API-029 | POST | `/auth/password-reset` | Issue a single-use reset token, valid 30 minutes | public |
+| API-030 | POST | `/auth/password-reset/confirm` | Set a new password and revoke all sessions | public, token bound |
+| API-031 | POST | `/departments` | Create a department; `409 DEPARTMENT_EXISTS` on duplicate name | `department:create` |
+| API-032 | PATCH | `/departments/{id}` | Rename, move or deactivate a department | `department:update` |
+| API-033 | DELETE | `/departments/{id}` | Delete an empty department; `409 DEPARTMENT_IN_USE` when employees remain | `department:update` |
+| API-034 | POST | `/positions` | Create a position; `409 POSITION_EXISTS` on duplicate title | `position:create` |
+| API-035 | PATCH | `/positions/{id}` | Rename or deactivate a position | `position:update` |
+| API-036 | DELETE | `/positions/{id}` | Delete an unused position; `409 POSITION_IN_USE` when referenced | `position:update` |
+| API-037 | PATCH | `/notifications/{id}` | Mark a notification read | authenticated, owner |
+
+Administrative endpoints (API-021 to API-037) follow the same scope predicate: the tenant comes from the session, never from the request body. Role and organisation administration is the Foundation surface. The reset flow uses a single-use token bound to one user, not an account identifier supplied by the caller.
 
 ## 3. Rules every endpoint obeys
 
