@@ -4,11 +4,11 @@ title: Decision Log — PeopleOS
 domain: 00-foundation
 tier: mandatory
 status: approved
-version: 1.1.0
+version: 1.2.0
 owner: product-manager
 contributors: [architect, engineering-lead]
 created: 2026-11-26
-last_updated: 2026-12-02
+last_updated: 2026-12-07
 depends_on: [glossary]
 feeds: [adr, prd, mvp-and-prioritization, planning-readiness-review]
 applies_to: [enterprise, web]
@@ -43,12 +43,15 @@ Every document originating in source 2 carries this note in its body. Nothing fr
 | DEC-010 | 2026-11-26 | SSO/SAML, SCIM and formal compliance certification are future enterprise requirements | Claiming enterprise readiness without them would misrepresent the product; audit logging alone is not compliance | Enterprise pilot signed |
 | DEC-011 | 2026-12-02 | The Data Model specifies columns for all 24 tables, using the verified schema baseline | Leaving 20 tables to implementation-time invention made WI-002 choices untraceable; the migrated schema has passed 27 schema rules | A migration changes a column, which requires a new migration and a Data Model amendment |
 | DEC-012 | 2026-12-02 | Administrative capabilities get first-class endpoints (API-021 to API-037) | Must criteria for roles, permissions, tenant users, organisation and notifications had no contract; dev would have invented them mid-milestone | An endpoint is removed inside v1, which the API versioning rule already forbids |
+| DEC-013 | 2026-12-07 | The readiness gate is reviewed once, at M3 exit (target 2026-12-29), and every work item after Foundation waits for that review | An open-ended "after M3" gate gave twelve work items no completion criterion; a dated review at the point where auth, tenant and RBAC are proven fixes the entry point | M3 exit criteria change, or the review slips past the target date |
+| DEC-014 | 2026-12-07 | The three approval-critical screens are built from the UI Design state tables and the Wireframe Specification layout inventory; no separate high-fidelity wireframes are produced for R1 | The state tables and layout inventory already name every required region and the three states per screen, so a separate wireframe artefact adds no information a build can use; a build-time UX review replaces it | A build-time review finds a screen cannot be rebuilt from the state tables |
+| DEC-015 | 2026-12-07 | Privacy obligations for employee data are deferred until before any real deployment; R1 processes synthetic data only | The demo holds no real personal data, so the open legal questions cannot be answered by the team and do not block a demo build; asserting compliance without review would be dishonest | Any real or customer data enters an environment |
 
 ## Open questions
 
 | Question | Owner | Needed by |
 |---|---|---|
-| Which Indonesian labour regulation obligations apply to leave balances in a demo product? | Product | Before leave module implementation |
+| Which Indonesian labour regulation obligations apply to leave balances in a demo product? | Product | Before any real deployment (deferred by DEC-015) |
 | Is a second tenant seeded in the demo environment, or is isolation proven only by automated tests? | Engineering lead | Before release plan |
 | Does the product need approval delegation when an approver is absent, in MVP? | Product | Before workflow engine implementation |
 

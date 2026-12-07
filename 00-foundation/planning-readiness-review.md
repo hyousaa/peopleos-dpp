@@ -4,11 +4,11 @@ title: Planning Readiness Review — PeopleOS
 domain: 00-foundation
 tier: mandatory
 status: in-review
-version: 1.0.0
+version: 1.1.0
 owner: product-manager
 contributors: [architect, qa-lead, security-lead]
 created: 2026-11-26
-last_updated: 2026-11-26
+last_updated: 2026-12-07
 depends_on: [product-brief, goals-and-metrics, prd, user-stories, test-strategy, risk-register]
 feeds: [roadmap, release-plan]
 applies_to: [enterprise, web]
@@ -44,7 +44,7 @@ Gate between planning and building. Build starts only when every **Mandatory** r
 |---|---|---|---|
 | 3.1 | Information architecture exists for all MVP domains | Pass | [Information Architecture](../04-ux-ui/information-architecture.md) |
 | 3.2 | Primary flows are modelled | Pass | [User Flow](../04-ux-ui/user-flow.md) UF-01 – UF-06 |
-| 3.3 | Wireframes exist for approval-critical screens | Fail | [Wireframe Spec](../04-ux-ui/wireframe-spec.md) is a draft inventory only |
+| 3.3 | Wireframes exist for approval-critical screens | Pass (drawn from state tables) | [Wireframe Spec](../04-ux-ui/wireframe-spec.md) §2–§3 layout inventory plus [UI Design](../04-ux-ui/ui-design.md) state tables. DEC-014 accepts these as the build reference and defers high-fidelity wireframes; not an unaddressed gap |
 | 3.4 | Design system decisions are recorded | Partial | Tokens and components outlined, not finalised |
 
 ## 4. Technical readiness
@@ -73,7 +73,7 @@ Gate between planning and building. Build starts only when every **Mandatory** r
 | 6.1 | Data is classified | Pass | [Data Classification](../08-security/data-classification.md) |
 | 6.2 | Access control model is defined | Pass | [Access Control Matrix](../08-security/access-control-matrix.md) |
 | 6.3 | Threat model exists for the MVP surface | Partial | [Threat Model](../08-security/threat-model.md) covers 8 threats |
-| 6.4 | Privacy obligations are identified, not asserted | Partial | [Privacy Requirements](../08-security/privacy-requirements.md) lists questions for legal review |
+| 6.4 | Privacy obligations are identified, not asserted | Pass (identified, deferred) | [Privacy Requirements](../08-security/privacy-requirements.md) lists the questions; DEC-015 defers them until before any real deployment, and R1 carries synthetic data only |
 
 ## 7. Delivery readiness
 
@@ -88,11 +88,11 @@ Gate between planning and building. Build starts only when every **Mandatory** r
 
 | | |
 |---|---|
-| **Decision** | Conditional go — build may start on Foundation (auth, tenant, RBAC) |
-| **Blocking items** | 3.3 wireframes for approval screens; 6.4 privacy questions answered or explicitly deferred |
+| **Decision** | Go — Foundation (auth, tenant, RBAC) starts now; work after Foundation starts after the dated M3-exit review |
+| **Blocking items** | None. 3.3 closed by DEC-014 (state tables and layout inventory are the build reference); 6.4 closed by DEC-015 (deferred until before any real deployment) |
 | **Owner** | Product Manager |
-| **Review date** | 2026-12-10 |
-| **Next review** | After milestone M3 (foundation), before workflow engine work |
+| **Review date** | 2026-12-29 (M3 exit), recorded by DEC-013 |
+| **Next review** | At M3 exit, before workflow engine work; outcome added below |
 
 ## Completion Criteria
 

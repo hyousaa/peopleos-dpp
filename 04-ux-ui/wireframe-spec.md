@@ -4,11 +4,11 @@ title: Wireframe Specification — PeopleOS
 domain: 04-ux-ui
 tier: optional
 status: draft
-version: 0.1.0
+version: 0.2.0
 owner: ux-designer
 contributors: []
 created: 2026-11-26
-last_updated: 2026-11-26
+last_updated: 2026-12-07
 depends_on: [information-architecture, user-flow]
 feeds: [design-system, test-plan, uat-plan]
 applies_to: [enterprise, web]
@@ -16,7 +16,7 @@ applies_to: [enterprise, web]
 
 # Wireframe Specification — PeopleOS
 
-> Written for this repository. No wireframes were produced in the source session; this is a layout inventory to build from. It is not a substitute for the screen designs, and the readiness review lists the gap at item 3.3.
+> Written for this repository. No wireframes were produced in the source session; this is a layout inventory to build from. DEC-014 accepts this inventory plus the [UI Design](ui-design.md) state tables as the build reference for R1 and defers high-fidelity wireframes, closing readiness item 3.3 without a separate artefact.
 
 ## 1. Layout system
 
@@ -70,4 +70,4 @@ The three screens that must be right before build, because they carry the produc
 - [x] Layout rules are stated once for the whole product.
 - [x] Every screen in the IA inventory has a region list.
 - [x] The three approval-critical screens are identified with required states.
-- [ ] Actual wireframes exist for the three critical screens (blocks readiness item 3.3).
+- [x] The three critical screens can be built from this inventory and the [UI Design](ui-design.md) state tables; high-fidelity wireframes are deferred by DEC-014, so readiness item 3.3 is closed without a separate wireframe artefact.

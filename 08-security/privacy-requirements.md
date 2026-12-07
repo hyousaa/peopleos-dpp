@@ -8,7 +8,7 @@ version: 1.0.0
 owner: product-manager
 contributors: [legal, security-lead, engineering-lead]
 created: 2026-11-26
-last_updated: 2026-11-26
+last_updated: 2026-12-07
 depends_on: [data-classification, data-model]
 feeds: [security-requirements, compliance-assessment, user-stories, event-tracking-plan, backup-and-recovery, data-governance]
 applies_to: [enterprise, web]
@@ -87,9 +87,11 @@ Privacy appears in the product as: tenant-scoped visibility, masked support acce
 
 | # | Question | Owner | Due |
 |---|---|---|---|
-| 1 | Which data-protection law governs the demo's intended jurisdiction, and what are its employee-data obligations? | Product / Legal | Before any real deployment |
-| 2 | Does sick-leave tracking trigger special-category rules even without a diagnosis field? | Legal | Before real deployment |
-| 3 | Is a data-protection impact assessment required before processing employee data? | Legal | Before real deployment |
+| 1 | Which data-protection law governs the demo's intended jurisdiction, and what are its employee-data obligations? | Product / Legal | Before any real deployment (deferred by DEC-015) |
+| 2 | Does sick-leave tracking trigger special-category rules even without a diagnosis field? | Legal | Before any real deployment (deferred by DEC-015) |
+| 3 | Is a data-protection impact assessment required before processing employee data? | Legal | Before any real deployment (deferred by DEC-015) |
+
+DEC-015 records the deferral: R1 processes synthetic data only, so these questions gate a real deployment, not the demo build. The requirements catalog in §3 still applies to the product design.
 
 ## Completion Criteria
 
