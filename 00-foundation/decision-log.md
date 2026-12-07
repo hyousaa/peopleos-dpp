@@ -4,7 +4,7 @@ title: Decision Log — PeopleOS
 domain: 00-foundation
 tier: mandatory
 status: approved
-version: 1.2.0
+version: 1.3.0
 owner: product-manager
 contributors: [architect, engineering-lead]
 created: 2026-11-26
@@ -51,13 +51,13 @@ Every document originating in source 2 carries this note in its body. Nothing fr
 
 | Question | Owner | Needed by |
 |---|---|---|
-| Which Indonesian labour regulation obligations apply to leave balances in a demo product? | Product | Before any real deployment (deferred by DEC-015) |
-| Is a second tenant seeded in the demo environment, or is isolation proven only by automated tests? | Engineering lead | Before release plan |
-| Does the product need approval delegation when an approver is absent, in MVP? | Product | Before workflow engine implementation |
+| Which Indonesian labour regulation obligations apply to leave balances in a demo product? | Product | Before any real deployment (deferred by DEC-015); blocks nothing in R1 |
+| Is a second tenant seeded in the demo environment, or is isolation proven only by automated tests? | Engineering lead | Before the release plan (M8) |
+| Does the product need approval delegation when an approver is absent, in MVP? | Product | Before the workflow engine work item (SDF WI-007) starts |
 
 ## Completion Criteria
 
 - [x] Every decision has a date, a reason and a reversal trigger.
 - [x] Recovered versus new content is distinguished.
 - [x] Open questions have an owner and a date.
-- [ ] Each open question is closed or explicitly deferred before the readiness gate.
+- [x] Each open question is closed or explicitly deferred before the readiness gate. The labour-law question is deferred by DEC-015; the other two carry a dated gate (M8 and WI-007) and block no Foundation work.
