@@ -8,7 +8,7 @@ version: 1.0.0
 owner: architect
 contributors: [engineering-lead, security-lead]
 created: 2026-11-26
-last_updated: 2026-11-26
+last_updated: 2026-12-07
 depends_on: [prd, non-functional-requirements]
 feeds: [architecture-overview, component-design, data-model, deployment-plan]
 applies_to: [enterprise, web]
@@ -102,6 +102,24 @@ One record per irreversible-feeling decision. Each states context, decision, con
 - Storage grows monotonically; partitioning is required before it matters.
 
 **Reversal trigger.** None for the append-only rule. Retention and partitioning strategy may change independently.
+
+## ADR-0006 — Separate backend and frontend repositories with Clean Architecture per module
+
+**Status** Accepted · **Date** 2026-12-07
+
+**Context.** One developer builds both a Go API and a React frontend. The two sides have no shared build, no shared toolchain and no shared release cadence. Keeping them in one repository made CI and dependency pinning heavier than the actual coupling justified. Inside the backend, the `handler → service → repository` convention let infrastructure concerns leak into business logic, which made tenant rules hard to test in isolation. ADR-0001 remains in force: the backend is still one deployable modular monolith.
+
+**Decision.** `peopleos-be` holds the Go backend and `peopleos-fe` holds the React frontend. They are separate repositories with separate CI pipelines, dependency trees and release tags. Within `peopleos-be`, each module owns `domain` (entities, value objects, policies), `port` (interfaces), `usecase` (application logic) and `adapter` (HTTP, PostgreSQL, password hashing). Dependencies point inward: adapters and usecases depend on ports, ports may depend on domain, and domain depends on nothing outside the standard library. Cross-module calls go through ports implemented by adapters and wired in the composition root. `peopleos-fe` uses the same inward dependency rule per feature: `domain`, `usecase`, `port`, `adapter`. The contract between repositories is the versioned HTTP API `/api/v1` specified in the DPP; the API specification stays the source of truth.
+
+**Consequences.**
+
+- Two CI pipelines and two dependency trees must be maintained; a change to the API contract needs coordinated changes in both repositories.
+- The modular monolith's atomicity guarantee is unaffected: approval decisions and audit writes remain in one backend database transaction.
+- The inward dependency rule is enforced by `depguard` in backend CI, so a usecase cannot import Gin, pgx or another module's adapter without failing the build.
+- A module cannot be scaled independently; this decision does not change ADR-0001.
+- Frontend work cannot begin in the backend repository; the first UI work item belongs to `peopleos-fe`.
+
+**Reversal trigger.** The frontend is consumed by something other than this API, such as a mobile client or a partner integration that needs a shared contract package, or a second developer joins and the coordination cost of two repositories exceeds the coupling benefit. A reversal returns to a single repository; it does not remove the module boundaries.
 
 ## Open architectural questions
 
