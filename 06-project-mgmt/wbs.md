@@ -4,11 +4,11 @@ title: Work Breakdown Structure — PeopleOS
 domain: 06-project-mgmt
 tier: optional
 status: draft
-version: 0.1.0
+version: 0.2.0
 owner: product-manager
 contributors: [architect]
 created: 2026-11-26
-last_updated: 2026-11-26
+last_updated: 2026-12-13
 depends_on: [milestone-plan, component-design]
 feeds: [sprint-planning, resource-plan]
 applies_to: [enterprise, web]
@@ -73,11 +73,11 @@ The estimate and the roadmap disagree, so one of them is wrong. The response is 
 | Onboarding flow reduced to a single form | 8 |
 | Quarterly-onboarding wizard polish | 4 |
 
-Total recoverable: ~42 hours, which is not enough. The honest conclusion is that either M1–M2 shrink (acceptable: fewer interviews, leaner wireframes) or the timeline extends to 12 weeks. Recorded as an open decision for the planning gate.
+Total recoverable: ~42 hours, which is not enough for ten weeks. Decided by DEC-016: the baseline is 12 weeks (240 hours) with this cut line applied. M1–M2 (60 hours) count as delivered because their outputs already exist as DPP documents, so the remaining packages are ~260 hours, reduced to ~218 hours by the cut line — about eleven weeks, with the twelfth as buffer. Ten weeks would require roughly forty further hours of cuts that have not been identified, so it is not claimed.
 
 ## Completion Criteria
 
 - [x] Packages are sized, not just named.
 - [x] The total is compared against capacity, and the disagreement is stated.
 - [x] Recovery options are enumerated with their cost.
-- [ ] The timeline-or-scope decision is taken at the planning gate.
+- [x] The timeline-or-scope decision is taken at the planning gate (DEC-016: 12-week baseline with the cut line applied).

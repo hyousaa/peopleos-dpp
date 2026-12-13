@@ -4,11 +4,11 @@ title: Milestone Plan — PeopleOS
 domain: 06-project-mgmt
 tier: recommended
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: product-manager
 contributors: [architect, qa-lead]
 created: 2026-11-26
-last_updated: 2026-11-26
+last_updated: 2026-12-13
 depends_on: [roadmap, mvp-and-prioritization]
 feeds: [release-plan, sprint-planning, wbs]
 applies_to: [enterprise, web]
@@ -55,7 +55,7 @@ A milestone is done when its exit criteria pass **and**:
 | > 1 week behind | Apply the cut line in [MVP & Prioritization](../02-strategy/mvp-and-prioritization.md) §6 |
 | M5 overruns by two weeks | Cut the third workflow, not the engine's integrity guarantees |
 
-The roadmap is not extended. Extending a solo portfolio schedule usually means the scope was wrong, not the estimate.
+The baseline was set once, at twelve weeks (DEC-016), after the WBS estimate was compared with capacity. Beyond that baseline the roadmap is not extended: a further slip means the scope was wrong, not the estimate.
 
 ## 5. Milestone risk watch
 

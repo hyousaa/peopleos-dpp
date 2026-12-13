@@ -4,11 +4,11 @@ title: API Specification — PeopleOS
 domain: 05-architecture
 tier: mandatory
 status: approved
-version: 1.1.0
+version: 1.2.0
 owner: architect
 contributors: [engineering-lead, qa-lead]
 created: 2026-11-26
-last_updated: 2026-12-02
+last_updated: 2026-12-13
 depends_on: [prd, business-rules, data-model]
 feeds: [test-plan, component-design, deployment-plan]
 applies_to: [enterprise, web]
@@ -37,7 +37,7 @@ REST over JSON, versioned in the path. The OpenAPI document generated from the c
 
 | ID | Method | Path | Purpose | Permission |
 |---|---|---|---|---|
-| API-001 | POST | `/auth/login` | Authenticate, issue session | public |
+| API-001 | POST | `/auth/login` | Authenticate, issue session. Optional `tenant` slug; `409 TENANT_REQUIRED` when the email exists in more than one tenant and no slug is supplied | public |
 | API-002 | POST | `/auth/logout` | Invalidate session | authenticated |
 | API-003 | GET | `/me` | Current user, roles, scopes | authenticated |
 | API-004 | GET | `/employees` | Employee directory with filters | `employee:read` |
@@ -79,7 +79,7 @@ Administrative endpoints (API-021 to API-037) follow the same scope predicate: t
 
 ## 3. Rules every endpoint obeys
 
-1. **Authentication then tenant then authorisation.** No endpoint resolves tenant from input.
+1. **Authentication then tenant then authorisation.** No endpoint resolves tenant from input, with one pre-authentication exception: `POST /auth/login` accepts an optional `tenant` slug because an email is only unique within a tenant (DEC-022). The slug selects a tenant for that request only; it never sets or overrides the session tenant afterwards.
 2. **Scope predicate.** A permission alone is not enough; the scope (tenant, department, own) narrows the query.
 3. **Validation before mutation.** Schema validation, then domain invariants; a rejected invariant returns 422 with the rule id in `code` (for example `BR-027`).
 4. **No enumeration.** A cross-tenant or out-of-scope id returns 404, not 403, where the caller has no legitimate reason to know the resource exists.

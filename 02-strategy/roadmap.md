@@ -4,11 +4,11 @@ title: Roadmap — PeopleOS
 domain: 02-strategy
 tier: recommended
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: product-manager
 contributors: [architect]
 created: 2026-11-26
-last_updated: 2026-11-26
+last_updated: 2026-12-13
 depends_on: [mvp-and-prioritization, goals-and-metrics]
 feeds: [milestone-plan, release-plan, wbs]
 applies_to: [enterprise, web]
@@ -16,7 +16,9 @@ applies_to: [enterprise, web]
 
 # Roadmap — PeopleOS
 
-Ten weeks, one developer, vertical slices: each milestone ends with something demonstrable through UI, API, database and tests. A milestone that is only backend is not finished.
+A twelve-week delivery baseline, one developer, vertical slices: each milestone ends with something demonstrable through UI, API, database and tests. A milestone that is only backend is not finished.
+
+The milestone sequence below still occupies ten weeks of activity. DEC-016 sets the delivery baseline at twelve weeks because the WBS estimates more hours than ten weeks holds; the extra two weeks absorb that gap and are not unscheduled scope.
 
 ## Milestones
 
@@ -40,7 +42,7 @@ Ten weeks, one developer, vertical slices: each milestone ends with something de
 
 ## What "week" means
 
-One week is roughly 20 focused hours. A milestone that exceeds its week by more than 50% triggers the cut line in [MVP & Prioritization](mvp-and-prioritization.md), not an extension of the timeline.
+One week is roughly 20 focused hours. The baseline is twelve weeks, or 240 hours, per DEC-016. M1 and M2 count as delivered because their outputs already exist as DPP documents. A milestone that exceeds its window by more than 50% triggers the cut line in [MVP & Prioritization](mvp-and-prioritization.md); the twelve-week baseline is already committed, so a further slip applies the cut line again rather than extending the timeline.
 
 ## Dependencies on the environment
 

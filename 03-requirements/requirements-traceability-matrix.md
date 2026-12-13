@@ -4,11 +4,11 @@ title: Requirements Traceability Matrix — PeopleOS
 domain: 03-requirements
 tier: recommended
 status: in-review
-version: 1.0.0
+version: 1.1.0
 owner: business-analyst
 contributors: [qa-lead]
 created: 2026-11-26
-last_updated: 2026-11-26
+last_updated: 2026-12-13
 depends_on: [prd, user-stories, business-rules, test-scenarios]
 feeds: [test-plan, release-plan]
 applies_to: [enterprise, web]
@@ -36,7 +36,7 @@ Read left to right: a goal justifies a requirement, the requirement is realised 
 | 2 | FR-002 RBAC | US-002, US-003, US-004 | AC-002.1 – AC-004.3 | TS-007, TS-011 |
 | 3 | FR-003 organisation | US-005, US-006, US-007, US-008 | AC-005.1 – AC-008.2 | TS-005, TS-019 |
 | 4 | FR-004 employee | US-009, US-010, US-011, US-012, US-013 | AC-009.1 – AC-013.2 | TS-005 – TS-007, TS-013 |
-| 5 | FR-005 workflow | US-014 – US-022, US-024 | AC-014.1 – AC-022.2, AC-024.1 – AC-024.2 | TS-008 – TS-012 |
+| 5 | FR-005 workflow | US-014 – US-022, US-024 | AC-014.1 – AC-022.2, AC-024.1 – AC-024.2 | TS-008 – TS-012, TS-014 |
 | 6 | FR-006 notification | US-027, US-028 | AC-027.1 – AC-028.2 | TS-012 |
 | 7 | FR-007 audit | US-025, US-026 | AC-025.1 – AC-026.2 | TS-013, TS-014 |
 | 8 | FR-008 dashboard | US-029, US-030, US-031 | AC-029.1 – AC-031.2 | TS-012 |
@@ -72,12 +72,12 @@ Read left to right: a goal justifies a requirement, the requirement is realised 
 | Gap | Impact | Owner |
 |---|---|---|
 | Stories US-023 and US-031 are `Should`; their scenarios exist but are not in the release gate | Lower priority, acceptable for MVP | Product |
-| No scenario yet exercises AC-019.2 (unresolvable approver rule) | Configuration validation untested | QA |
-| Wireframes absent, so UI-level criteria are unverifiable until 3.3 of the readiness review closes | Blocks UI verification, not backend | UX |
+| None open. AC-019.2 (unresolvable approver rule) is exercised by TS-014, which asserts that a rule with no resolvable approver is rejected | Closed 2026-12-13 | QA |
+| No high-fidelity wireframes; UI-level criteria are verified against the UI Design state tables and the Wireframe Spec layout inventory | DEC-014 makes those the build reference; this is not an unverifiable gap | UX |
 
 ## Completion Criteria
 
 - [x] Every goal maps to requirements.
 - [x] Every requirement maps to stories and criteria.
 - [x] Gaps are listed with an owner.
-- [ ] Every row reaches a scenario before the release gate.
+- [x] Every row reaches a scenario before the release gate.

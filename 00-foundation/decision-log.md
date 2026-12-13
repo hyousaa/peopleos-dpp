@@ -4,11 +4,11 @@ title: Decision Log — PeopleOS
 domain: 00-foundation
 tier: mandatory
 status: approved
-version: 1.3.0
+version: 1.4.0
 owner: product-manager
 contributors: [architect, engineering-lead]
 created: 2026-11-26
-last_updated: 2026-12-07
+last_updated: 2026-12-13
 depends_on: [glossary]
 feeds: [adr, prd, mvp-and-prioritization, planning-readiness-review]
 applies_to: [enterprise, web]
@@ -46,14 +46,21 @@ Every document originating in source 2 carries this note in its body. Nothing fr
 | DEC-013 | 2026-12-07 | The readiness gate is reviewed once, at M3 exit (target 2026-12-29), and every work item after Foundation waits for that review | An open-ended "after M3" gate gave twelve work items no completion criterion; a dated review at the point where auth, tenant and RBAC are proven fixes the entry point | M3 exit criteria change, or the review slips past the target date |
 | DEC-014 | 2026-12-07 | The three approval-critical screens are built from the UI Design state tables and the Wireframe Specification layout inventory; no separate high-fidelity wireframes are produced for R1 | The state tables and layout inventory already name every required region and the three states per screen, so a separate wireframe artefact adds no information a build can use; a build-time UX review replaces it | A build-time review finds a screen cannot be rebuilt from the state tables |
 | DEC-015 | 2026-12-07 | Privacy obligations for employee data are deferred until before any real deployment; R1 processes synthetic data only | The demo holds no real personal data, so the open legal questions cannot be answered by the team and do not block a demo build; asserting compliance without review would be dishonest | Any real or customer data enters an environment |
+| DEC-016 | 2026-12-13 | R1 is delivered on a 12-week, 240-hour baseline with the WBS cut line applied; M1 and M2 count as delivered because their outputs exist as DPP documents | 320 h is 16 weeks at 20 h/week. M1–M2 (60 h) are already produced, leaving ~260 h; the 42 h cut line brings that to ~218 h, about 11 weeks, so 12 weeks carries one week of buffer. A 10-week target would need ~40 h of further cuts that have not been identified | A milestone exceeds its window by more than 50%, which triggers the cut line again rather than a further extension |
+| DEC-017 | 2026-12-13 | The demo environment seeds two tenants; isolation is demonstrated manually at M8 in addition to the automated suite | The backend seed already creates two tenants, so the evidence costs nothing and closes the question of whether isolation is only ever proven in tests | The demo host cannot hold two tenants, or M8 drops the manual walkthrough |
+| DEC-018 | 2026-12-13 | R1 has no approval delegation. When an approver is absent the request stays pending; an administrator reassigns the role or named-user step through the existing role endpoints | Delegation is a second state machine with its own race conditions. WI-007 is blocked on this answer, and "no delegation" unblocks it without adding scope | A demo journey requires an absent approver to be covered automatically |
+| DEC-019 | 2026-12-13 | Notifications are written in-process to a database outbox in the same transaction as the business change; no queue or broker is used in R1 | A queue adds operational surface for one demo host and breaks the single-transaction guarantee that the approval claim depends on. This is consistent with ADR-0002, where Redis is optional and never the source of truth | Notification delivery must survive a process crash before the outbox is drained, or a second consumer appears |
+| DEC-020 | 2026-12-13 | Audit export carries a SHA-256 checksum and the audit hash chain instead of a signed manifest | Signing requires key management that a demo does not have. A checksum plus the append-only chain gives verifiable integrity without pretending to be a legal evidence package | An auditor requires a signature, or audit export becomes a customer-facing artefact |
+| DEC-021 | 2026-12-13 | The demo environment runs one database. Backup and restore are rehearsed against a temporary restore of that database, not a permanently separate second instance | EQ-003 already accepts a single demo host. A standing second database doubles the configuration for a demonstration release | The demo needs to keep serving while a restore is rehearsed |
+| DEC-022 | 2026-12-13 | Login accepts an optional `tenant` slug. When an email matches users in more than one tenant and no slug is supplied, the request is rejected rather than resolved by guessing | `users` is unique on `(tenant_id, lower(email))`, so the same email can exist in two tenants. Guessing the tenant would cross an isolation boundary, which ADR-0003 forbids. The parameter is additive, so the v1 contract does not change | A tenant-resolution mechanism, such as verified email domains, replaces the parameter |
 
 ## Open questions
 
-| Question | Owner | Needed by |
-|---|---|---|
-| Which Indonesian labour regulation obligations apply to leave balances in a demo product? | Product | Before any real deployment (deferred by DEC-015); blocks nothing in R1 |
-| Is a second tenant seeded in the demo environment, or is isolation proven only by automated tests? | Engineering lead | Before the release plan (M8) |
-| Does the product need approval delegation when an approver is absent, in MVP? | Product | Before the workflow engine work item (SDF WI-007) starts |
+| Question | Owner | Needed by | Resolution |
+|---|---|---|---|
+| Which Indonesian labour regulation obligations apply to leave balances in a demo product? | Product | Before any real deployment | Deferred by DEC-015; R1 carries synthetic data only and nothing in R1 depends on the answer |
+| Is a second tenant seeded in the demo environment, or is isolation proven only by automated tests? | Engineering lead | Before the release plan (M8) | Closed by DEC-017: two tenants are seeded and isolation is also walked through manually at M8 |
+| Does the product need approval delegation when an approver is absent, in MVP? | Product | Before the workflow engine work item (SDF WI-007) starts | Closed by DEC-018: no delegation in R1; the request stays pending and an administrator reassigns the step |
 
 ## Completion Criteria
 

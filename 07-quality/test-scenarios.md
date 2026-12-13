@@ -4,11 +4,11 @@ title: Test Scenarios — PeopleOS
 domain: 07-quality
 tier: recommended
 status: approved
-version: 1.1.0
+version: 1.1.1
 owner: qa-lead
 contributors: [business-analyst, engineering-lead, product-manager]
 created: 2026-11-26
-last_updated: 2026-12-02
+last_updated: 2026-12-13
 depends_on: [user-stories, business-rules, non-functional-requirements, test-strategy]
 feeds: [test-case, test-plan, requirements-traceability-matrix, uat-plan]
 applies_to: [enterprise, web]
@@ -70,7 +70,7 @@ Every acceptance criterion maps to at least one scenario above. Ranges are inclu
 | US-003 | AC-003.1 – AC-003.2 | TS-007 |
 | US-004 | AC-004.1 – AC-004.3 | TS-005, TS-007 |
 | US-005 | AC-005.1 – AC-005.4 | TS-001, TS-002, TS-021 |
-| US-006 | AC-006.1 – AC-006.2 | TS-005 |
+| US-006 | AC-006.1 – AC-006.2 | TS-005, TS-021 |
 | US-007 | AC-007.1 – AC-007.2 | TS-019 |
 | US-008 | AC-008.1 – AC-008.2 | TS-019 |
 | US-009 | AC-009.1 – AC-009.3 | TS-005 |

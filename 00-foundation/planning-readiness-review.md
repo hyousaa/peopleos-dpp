@@ -4,11 +4,11 @@ title: Planning Readiness Review — PeopleOS
 domain: 00-foundation
 tier: mandatory
 status: in-review
-version: 1.1.0
+version: 1.2.0
 owner: product-manager
 contributors: [architect, qa-lead, security-lead]
 created: 2026-11-26
-last_updated: 2026-12-07
+last_updated: 2026-12-13
 depends_on: [product-brief, goals-and-metrics, prd, user-stories, test-strategy, risk-register]
 feeds: [roadmap, release-plan]
 applies_to: [enterprise, web]
@@ -36,7 +36,7 @@ Gate between planning and building. Build starts only when every **Mandatory** r
 | 2.2 | Business rules are separated from requirements | Pass | [Business Rules](../03-requirements/business-rules.md) BR-001 – BR-031 |
 | 2.3 | Non-functional requirements carry measurable targets | Pass | NFR-001 – NFR-012 |
 | 2.4 | Requirements trace to goals | Pass | [Traceability Matrix](../03-requirements/requirements-traceability-matrix.md) |
-| 2.5 | Ambiguities are either closed or listed as open questions | Partial | Three open items in [Decision Log](decision-log.md) |
+| 2.5 | Ambiguities are either closed or listed as open questions | Pass | All three items in [Decision Log](decision-log.md) now carry a resolution: the labour-law question is deferred by DEC-015, the second-tenant question is closed by DEC-017 and approval delegation by DEC-018 |
 
 ## 3. Design readiness
 
@@ -45,7 +45,7 @@ Gate between planning and building. Build starts only when every **Mandatory** r
 | 3.1 | Information architecture exists for all MVP domains | Pass | [Information Architecture](../04-ux-ui/information-architecture.md) |
 | 3.2 | Primary flows are modelled | Pass | [User Flow](../04-ux-ui/user-flow.md) UF-01 – UF-06 |
 | 3.3 | Wireframes exist for approval-critical screens | Pass (drawn from state tables) | [Wireframe Spec](../04-ux-ui/wireframe-spec.md) §2–§3 layout inventory plus [UI Design](../04-ux-ui/ui-design.md) state tables. DEC-014 accepts these as the build reference and defers high-fidelity wireframes; not an unaddressed gap |
-| 3.4 | Design system decisions are recorded | Partial | Tokens and components outlined, not finalised |
+| 3.4 | Design system decisions are recorded | Pass | [Design System](../04-ux-ui/design-system.md) §2–§6 record semantic tokens, type scale, spacing, component states and content rules. Token implementation is a build task carried by WI-017, not a planning decision |
 
 ## 4. Technical readiness
 
@@ -64,7 +64,7 @@ Gate between planning and building. Build starts only when every **Mandatory** r
 | 5.1 | Test strategy names layers, tools and ownership | Pass | [Test Strategy](../07-quality/test-strategy.md) |
 | 5.2 | Critical scenarios exist for every high-risk rule | Pass | [Test Scenarios](../07-quality/test-scenarios.md) TS-001 – TS-020 |
 | 5.3 | Acceptance criteria are written testably | Pass | `AC-xxx.y` in User Stories |
-| 5.4 | UAT approach is defined | Partial | [UAT Plan](../07-quality/uat-plan.md) drafted |
+| 5.4 | UAT approach is defined | Pass | [UAT Plan](../07-quality/uat-plan.md) defines participants, eight Must scenarios, entry and exit criteria, triage and sign-off. Execution is scheduled at M8, which is release activity rather than a planning gap |
 
 ## 6. Security readiness
 
@@ -72,17 +72,17 @@ Gate between planning and building. Build starts only when every **Mandatory** r
 |---|---|---|---|
 | 6.1 | Data is classified | Pass | [Data Classification](../08-security/data-classification.md) |
 | 6.2 | Access control model is defined | Pass | [Access Control Matrix](../08-security/access-control-matrix.md) |
-| 6.3 | Threat model exists for the MVP surface | Partial | [Threat Model](../08-security/threat-model.md) covers 8 threats |
+| 6.3 | Threat model exists for the MVP surface | Pass | [Threat Model](../08-security/threat-model.md) covers TH-01 – TH-08 across every trust-boundary flow, each with a decision and an `SR-` mitigation; residuals are handed to the Risk Register. TH-05 remains accepted at Medium by the product owner |
 | 6.4 | Privacy obligations are identified, not asserted | Pass (identified, deferred) | [Privacy Requirements](../08-security/privacy-requirements.md) lists the questions; DEC-015 defers them until before any real deployment, and R1 carries synthetic data only |
 
 ## 7. Delivery readiness
 
 | # | Criterion | Status | Evidence |
 |---|---|---|---|
-| 7.1 | Roadmap fits the stated capacity | Pass | 10 weeks, solo, vertical slices |
+| 7.1 | Roadmap fits the stated capacity | Pass | Twelve-week baseline, solo, vertical slices; the WBS/capacity comparison and the cut line are recorded in DEC-016 |
 | 7.2 | Risks are registered with mitigation and owner | Pass | [Risk Register](../06-project-mgmt/risk-register.md) |
-| 7.3 | Environments and deployment approach are defined | Partial | [Environment Strategy](../09-release-ops/environment-strategy.md) drafted |
-| 7.4 | Observability plan exists | Partial | [Observability Strategy](../09-release-ops/observability-strategy.md) drafted |
+| 7.3 | Environments and deployment approach are defined | Pass | [Environment Strategy](../09-release-ops/environment-strategy.md) defines local and demo, their parity and gaps, promotion by one image, secrets handling and access. A single demo environment with no production is accepted by EQ-003, not left undefined |
+| 7.4 | Observability plan exists | Pass | [Observability Strategy](../09-release-ops/observability-strategy.md) defines four SLIs with targets, telemetry, logging standard, MON-001 – MON-006 with responses, and the absence of 24/7 on-call |
 
 ## 8. Gate decision
 

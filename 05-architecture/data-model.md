@@ -4,11 +4,11 @@ title: Data Model — PeopleOS
 domain: 05-architecture
 tier: mandatory
 status: approved
-version: 1.1.0
+version: 1.2.0
 owner: architect
 contributors: [business-analyst]
 created: 2026-11-26
-last_updated: 2026-12-02
+last_updated: 2026-12-13
 depends_on: [prd, business-rules, glossary]
 feeds: [api-specification, data-classification, test-data-management, privacy-requirements]
 applies_to: [enterprise, web]
@@ -141,7 +141,10 @@ Unique `(instance_id, step_order)` plus the optimistic lock is what makes "exact
 |---|---|---|
 | id | uuid | pk, default `gen_random_uuid()` |
 | name | text | not null |
+| slug | text | unique when set; the login selector (DEC-022) |
 | created_at | timestamptz | not null, default now |
+
+`slug` is nullable only so historical rows and test fixtures remain valid; seeded tenants always carry one. Login uses it solely to disambiguate an email that exists in more than one tenant, as recorded in DEC-022.
 
 ### users
 

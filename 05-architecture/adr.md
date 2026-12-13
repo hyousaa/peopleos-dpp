@@ -4,11 +4,11 @@ title: Architecture Decision Records — PeopleOS
 domain: 05-architecture
 tier: recommended
 status: approved
-version: 1.0.0
+version: 1.1.0
 owner: architect
 contributors: [engineering-lead, security-lead]
 created: 2026-11-26
-last_updated: 2026-12-07
+last_updated: 2026-12-13
 depends_on: [prd, non-functional-requirements]
 feeds: [architecture-overview, component-design, data-model, deployment-plan]
 applies_to: [enterprise, web]
@@ -123,11 +123,11 @@ One record per irreversible-feeling decision. Each states context, decision, con
 
 ## Open architectural questions
 
-| Question | Owner | Needed by |
-|---|---|---|
-| Is in-process notification acceptable, or is a queue needed at MVP? | Architect | Before M6 |
-| Does audit export need a signed manifest to be accepted as evidence? | Auditor interview | Before M8 |
-| Will the demo environment run a second database for restored backups? | Engineering lead | Before M8 |
+| Question | Owner | Needed by | Resolution |
+|---|---|---|---|
+| Is in-process notification acceptable, or is a queue needed at MVP? | Architect | Before M6 | Closed by DEC-019: in-process notification through a database outbox in the same transaction; no queue in R1 |
+| Does audit export need a signed manifest to be accepted as evidence? | Auditor interview | Before M8 | Closed by DEC-020: a SHA-256 checksum plus the audit hash chain; no signature in R1 |
+| Will the demo environment run a second database for restored backups? | Engineering lead | Before M8 | Closed by DEC-021: one database; restore is rehearsed against a temporary restore of it |
 
 ## Completion Criteria
 
