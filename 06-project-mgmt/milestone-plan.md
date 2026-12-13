@@ -34,7 +34,7 @@ applies_to: [enterprise, web]
 ```
 M1 ─▶ M2 ─▶ M3 ─▶ M4 ─▶ M5 ─▶ M6 ─▶ M7 ─▶ M8
                      │
-                     └── M4 needs department manager assignment (BR-016) before M5 can resolve approvers
+                     └── M4 needs department manager assignment (AC-007.1, DEC-024) before M5 can resolve approvers
 ```
 
 M5 cannot start before M4 has a populated organisation tree; approver resolution is untestable otherwise.

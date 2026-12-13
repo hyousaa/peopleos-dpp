@@ -4,7 +4,7 @@ title: Decision Log — PeopleOS
 domain: 00-foundation
 tier: mandatory
 status: approved
-version: 1.4.0
+version: 1.5.0
 owner: product-manager
 contributors: [architect, engineering-lead]
 created: 2026-11-26
@@ -53,6 +53,8 @@ Every document originating in source 2 carries this note in its body. Nothing fr
 | DEC-020 | 2026-12-13 | Audit export carries a SHA-256 checksum and the audit hash chain instead of a signed manifest | Signing requires key management that a demo does not have. A checksum plus the append-only chain gives verifiable integrity without pretending to be a legal evidence package | An auditor requires a signature, or audit export becomes a customer-facing artefact |
 | DEC-021 | 2026-12-13 | The demo environment runs one database. Backup and restore are rehearsed against a temporary restore of that database, not a permanently separate second instance | EQ-003 already accepts a single demo host. A standing second database doubles the configuration for a demonstration release | The demo needs to keep serving while a restore is rehearsed |
 | DEC-022 | 2026-12-13 | Login accepts an optional `tenant` slug. When an email matches users in more than one tenant and no slug is supplied, the request is rejected rather than resolved by guessing | `users` is unique on `(tenant_id, lower(email))`, so the same email can exist in two tenants. Guessing the tenant would cross an isolation boundary, which ADR-0003 forbids. The parameter is additive, so the v1 contract does not change | A tenant-resolution mechanism, such as verified email domains, replaces the parameter |
+| DEC-023 | 2026-12-13 | The M3-exit gate review was held on 2026-12-13, ahead of the 2026-12-29 target recorded by DEC-013, and returned Go for post-Foundation work | Every M3 exit criterion was already proven by the merged Foundation build and the `check` run on `main`; waiting sixteen more days would produce no new evidence and would idle the next twelve work items | A new Foundation defect is found, or an M3 exit criterion stops holding |
+| DEC-024 | 2026-12-13 | A department stores `manager_employee_id`, nullable, and the permission catalogue gains `organisation:read` | AC-007.1 requires a department manager that approval resolution can use, but neither the data model nor the schema had a column for it; AC-008.1/008.2 require a tree endpoint guarded by `organisation:read`, which the catalogue lacked. The reference to BR-016 for manager assignment in the milestone plan is corrected: BR-016 governs approver decisions, not the assignment | Employee data moves out of the employee module, or organisation scoping changes |
 
 ## Open questions
 

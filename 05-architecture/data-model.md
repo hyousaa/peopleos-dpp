@@ -4,7 +4,7 @@ title: Data Model — PeopleOS
 domain: 05-architecture
 tier: mandatory
 status: approved
-version: 1.2.0
+version: 1.3.0
 owner: architect
 contributors: [business-analyst]
 created: 2026-11-26
@@ -227,7 +227,10 @@ Permissions are global, not tenant data. The MVP catalogue is in [Authentication
 | tenant_id | uuid | fk tenants, not null |
 | name | text | not null; partial unique `(tenant_id, lower(name))` where not deleted |
 | parent_id | uuid | nullable, fk `(tenant_id, parent_id)` to departments |
+| manager_employee_id | uuid | nullable, fk `(tenant_id, manager_employee_id)` to employees; the assignment recorded by AC-007.1 and DEC-024 |
 | deleted_at | timestamptz | nullable soft delete |
+
+The manager is an employee, not a user: approval resolution needs the person's reporting position, and an employee can exist before an account does. A manager change writes an audit event with the previous and new value (AC-007.2).
 
 ### positions
 

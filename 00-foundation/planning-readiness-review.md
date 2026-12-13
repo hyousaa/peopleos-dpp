@@ -4,7 +4,7 @@ title: Planning Readiness Review — PeopleOS
 domain: 00-foundation
 tier: mandatory
 status: in-review
-version: 1.2.0
+version: 1.3.0
 owner: product-manager
 contributors: [architect, qa-lead, security-lead]
 created: 2026-11-26
@@ -91,12 +91,12 @@ Gate between planning and building. Build starts only when every **Mandatory** r
 | **Decision** | Go — Foundation (auth, tenant, RBAC) starts now; work after Foundation starts after the dated M3-exit review |
 | **Blocking items** | None. 3.3 closed by DEC-014 (state tables and layout inventory are the build reference); 6.4 closed by DEC-015 (deferred until before any real deployment) |
 | **Owner** | Product Manager |
-| **Review date** | 2026-12-29 (M3 exit), recorded by DEC-013 |
-| **Next review** | At M3 exit, before workflow engine work; outcome added below |
+| **Review date** | 2026-12-29 (M3 exit) as recorded by DEC-013; held early on 2026-12-13 by DEC-023 |
+| **Next review** | Held 2026-12-13: **Go** for post-Foundation work (WI-005 – WI-013, WI-015 – WI-017). Every criterion is Pass, the repeat-review criterion is checked below, and DEC-024 records the two gaps WI-005 exposed. No blocking items |
 
 ## Completion Criteria
 
 - [x] Every section has a status and an evidence link.
 - [x] Failures have a named owner and a date.
 - [x] Decision, blocking items and next review date are recorded.
-- [ ] Review is repeated at the recorded next review point.
+- [x] Review is repeated at the recorded next review point (held 2026-12-13 by DEC-023; outcome recorded in §8).

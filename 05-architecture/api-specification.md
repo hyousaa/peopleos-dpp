@@ -4,7 +4,7 @@ title: API Specification — PeopleOS
 domain: 05-architecture
 tier: mandatory
 status: approved
-version: 1.2.0
+version: 1.3.0
 owner: architect
 contributors: [engineering-lead, qa-lead]
 created: 2026-11-26
@@ -44,7 +44,7 @@ REST over JSON, versioned in the path. The OpenAPI document generated from the c
 | API-005 | POST | `/employees` | Create employee | `employee:create` |
 | API-006 | GET | `/employees/{id}` | Employee detail | `employee:read` (scoped) |
 | API-007 | POST | `/employees/{id}/change-requests` | Submit a data change request | `employee:change-request` |
-| API-008 | GET | `/departments`, `/positions` | Organisation reference data | `organisation:read` |
+| API-008 | GET | `/departments`, `/positions`, `/organisation/tree` | Organisation reference data and the tree required by AC-008.1 | `organisation:read` |
 | API-009 | POST | `/workflows/requests` | Submit a workflow request | `request:create` |
 | API-010 | GET | `/workflows/requests` | Request list, scoped | `request:read` |
 | API-011 | POST | `/approvals/{taskId}/approve` | Approve the active task | `approval:decide` |
