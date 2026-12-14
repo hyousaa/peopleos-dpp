@@ -62,6 +62,19 @@ applies_to: [enterprise, web]
 - [ ] [Operational Readiness](operational-readiness.md) checklist complete.
 - [ ] Support and documentation ready.
 
+### 3.2 Evidence recorded 2026-12-13
+
+| Item | State | Note |
+|---|---|---|
+| Backend `check` workflow | Recorded | Build, unit, integration, isolation, lint, `govulncheck`, gitleaks green on the integrated tip |
+| Frontend `check` workflow | Recorded | `tsc --noEmit`, ESLint, 14 Vitest tests and the production build green |
+| Tenant isolation suite (MET-03) | Recorded | `make test-isolation` runs in CI on every push |
+| Documentation checks | Recorded | `sdf-check` reports 0 errors and 0 warnings |
+| One-command demo stack | Defined, not yet rehearsed end to end | `docker compose` defines db, migrate, seed, api and web; images build in CI. A full run and the scripted journeys remain open |
+| Rollback rehearsal | Not performed | The single demo environment is recreated, not rolled back |
+| Scripted demo journeys | Pending | The Playwright journey job against the compose stack is the remaining evidence |
+| Go/no-go decision | Open | Not signed; this table records evidence, it does not approve the release |
+
 ## 4. Go / no-go criteria
 
 | Criterion | Threshold | Evidence | Status |

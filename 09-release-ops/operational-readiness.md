@@ -48,6 +48,12 @@ applies_to: [enterprise, web]
 | 7 | Restore not yet rehearsed | RISK-12 | Rehearsal scheduled in M8; restore documented | Engineering lead |
 | 15 | No commercial terms | RISK-10 | Framed as portfolio artifact | Product |
 
+### 2.1 M8 note (2026-12-13)
+
+- The one-command demo stack is defined (`db`, `migrate`, `seed`, `api`, `web`) and the images build in CI; it has not yet been run end to end by a second person.
+- Backup/restore is still a rehearsal against a temporary database (DEC-021); no standing second database exists.
+- There is no 24/7 support and no production environment; see the stated limits in the README of each repository.
+
 ## 3. Conclusion
 
 ☐ Ready ☐ Ready with accepted gaps ☐ Not ready — **Reviewer:** operations lead / engineering lead, pending M8. Summary: operational controls are documented; the two hard gates (restore rehearsal, full security pass) close in M8.
