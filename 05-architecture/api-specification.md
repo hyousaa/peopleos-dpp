@@ -4,7 +4,7 @@ title: API Specification — PeopleOS
 domain: 05-architecture
 tier: mandatory
 status: approved
-version: 1.3.0
+version: 1.4.0
 owner: architect
 contributors: [engineering-lead, qa-lead]
 created: 2026-11-26
@@ -74,6 +74,7 @@ REST over JSON, versioned in the path. The OpenAPI document generated from the c
 | API-035 | PATCH | `/positions/{id}` | Rename or deactivate a position | `position:update` |
 | API-036 | DELETE | `/positions/{id}` | Delete an unused position; `409 POSITION_IN_USE` when referenced | `position:update` |
 | API-037 | PATCH | `/notifications/{id}` | Mark a notification read | authenticated, owner |
+| API-038 | GET | `/employees/{id}/history` | Applied change history with actor, time and before/after (AC-013) | `employee:read` (scoped) |
 
 Administrative endpoints (API-021 to API-037) follow the same scope predicate: the tenant comes from the session, never from the request body. Role and organisation administration is the Foundation surface. The reset flow uses a single-use token bound to one user, not an account identifier supplied by the caller.
 
