@@ -4,7 +4,7 @@ title: API Specification — PeopleOS
 domain: 05-architecture
 tier: mandatory
 status: approved
-version: 1.6.0
+version: 1.7.0
 owner: architect
 contributors: [engineering-lead, qa-lead]
 created: 2026-11-26
@@ -77,6 +77,8 @@ REST over JSON, versioned in the path. The OpenAPI document generated from the c
 | API-038 | GET | `/employees/{id}/history` | Applied change history with actor, time and before/after (AC-013) | `employee:read` (scoped) |
 | API-039 | GET | `/workflow-definitions` | Definitions with versions and steps | `workflow:read` |
 | API-040 | GET | `/workflows/requests/{id}` | Request detail with its transition history (AC-018.1) | `request:read` (scoped) |
+| API-041 | GET | `/leaves` | Own leave history with final status and dates (AC-024.1) | `leave:read` |
+| API-042 | POST | `/leaves/{instanceId}/cancel` | Cancel a request; an approved leave gets a reversal, never an edit (BR-023, BR-030) | `leave:request` |
 
 Administrative endpoints (API-021 to API-037) follow the same scope predicate: the tenant comes from the session, never from the request body. Role and organisation administration is the Foundation surface. The reset flow uses a single-use token bound to one user, not an account identifier supplied by the caller.
 
