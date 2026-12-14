@@ -292,7 +292,7 @@ The manager is an employee, not a user: approval resolution needs the person's r
 | id | uuid | pk |
 | tenant_id / version_id | uuid | fk `(tenant_id, version_id)` to workflow_versions |
 | step_order | int | not null, `> 0`, unique `(version_id, step_order)` |
-| approver_rule | text | `manager` or `role:<name>`; interpreted by the engine |
+| approver_rule | text | `manager`, `role:<name>` or `user:<uuid>`; validated when the version is saved (DEC-026) |
 
 ### approval_histories
 
