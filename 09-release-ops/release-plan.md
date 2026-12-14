@@ -62,18 +62,20 @@ applies_to: [enterprise, web]
 - [ ] [Operational Readiness](operational-readiness.md) checklist complete.
 - [ ] Support and documentation ready.
 
-### 3.2 Evidence recorded 2026-12-13
+### 3.2 Evidence recorded 2026-12-13 (updated)
 
 | Item | State | Note |
 |---|---|---|
-| Backend `check` workflow | Recorded | Build, unit, integration, isolation, lint, `govulncheck`, gitleaks green on the integrated tip |
-| Frontend `check` workflow | Recorded | `tsc --noEmit`, ESLint, 14 Vitest tests and the production build green |
-| Tenant isolation suite (MET-03) | Recorded | `make test-isolation` runs in CI on every push |
-| Documentation checks | Recorded | `sdf-check` reports 0 errors and 0 warnings |
-| One-command demo stack | Defined, not yet rehearsed end to end | `docker compose` defines db, migrate, seed, api and web; images build in CI. A full run and the scripted journeys remain open |
-| Rollback rehearsal | Not performed | The single demo environment is recreated, not rolled back |
-| Scripted demo journeys | Pending | The Playwright journey job against the compose stack is the remaining evidence |
-| Go/no-go decision | Open | Not signed; this table records evidence, it does not approve the release |
+| Backend `check` workflow | Recorded, green | CI run `49237266316`: build, unit, integration, isolation, lint, `govulncheck`, gitleaks, image build |
+| Frontend `check` workflow | Recorded, green | CI run `49233884547` job `check`: `tsc`, ESLint, 14 Vitest tests, production build, image build |
+| Demo seed | Recorded | Departments, positions, employees, manager links and the three active definitions; seed tests assert counts and idempotency |
+| Documentation checks | Recorded | `sdf-check`: 0 errors, 0 warnings |
+| One-command stack | **Not proven** | Local `docker compose build` exceeded ten minutes on image download; the CI e2e job was cancelled after more than 25 minutes stuck in the same build step. `docker compose config` passes and both images build in their own CI jobs |
+| Scripted demo journeys | **Specified, not executed** | Five Playwright journeys plus axe assertions are committed; the e2e job has not completed a green run |
+| Accessibility | **Not executed** | axe assertions exist in the journey specs; no run has completed |
+| Performance (NFR-004) | **Exception recorded** | k6 is not installed in the environment; `perf/smoke.js` exists and DEC-045 allows a recorded exception, not a result claim |
+| Rollback / restore rehearsal | **Not performed** | The demo environment is recreated, not rolled back; restore into a temporary database is still open |
+| Go/no-go decision | **Go with conditions** (DEC-044) | Conditions: a green compose+e2e run, a recorded restore rehearsal, and recorded a11y/perf results. This is a solo demonstration decision, not an independent approval |
 
 ## 4. Go / no-go criteria
 

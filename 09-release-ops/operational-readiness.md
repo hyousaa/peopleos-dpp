@@ -50,7 +50,7 @@ applies_to: [enterprise, web]
 
 ### 2.1 M8 note (2026-12-13)
 
-- The one-command demo stack is defined (`db`, `migrate`, `seed`, `api`, `web`) and the images build in CI; it has not yet been run end to end by a second person.
+- The one-command demo stack is defined (`db`, `migrate`, `seed`, `api`, `web`) and both images build in their own CI jobs. An end-to-end compose run is **not yet proven**: a local build exceeded ten minutes and the CI e2e job was cancelled while still building. The demo seed now creates departments, positions, employees and manager links, so the journeys can run once the stack starts.
 - Backup/restore is still a rehearsal against a temporary database (DEC-021); no standing second database exists.
 - There is no 24/7 support and no production environment; see the stated limits in the README of each repository.
 
