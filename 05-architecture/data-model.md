@@ -4,7 +4,7 @@ title: Data Model — PeopleOS
 domain: 05-architecture
 tier: mandatory
 status: approved
-version: 1.3.0
+version: 1.3.1
 owner: architect
 contributors: [business-analyst]
 created: 2026-11-26
