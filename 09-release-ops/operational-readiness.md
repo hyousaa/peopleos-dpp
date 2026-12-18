@@ -22,22 +22,22 @@ applies_to: [enterprise, web]
 
 | # | Area | Check | Critical? | Status | Evidence / owner |
 |---|---|---|---|---|---|
-| 1 | Deployment | Deployment and rollback rehearsed in the demo environment | Yes | Planned M8 | [Deployment Plan](deployment-plan.md) |
-| 2 | Deployment | Configuration, secrets and migrations verified | Yes | Planned | sr-004 |
+| 1 | Deployment | Deployment and rollback rehearsed in the demo environment | Yes | Restore rehearsed; environment recreated, not rolled back | `scripts/demo.sh`, release plan §3.2 |
+| 2 | Deployment | Configuration, secrets and migrations verified | Yes | Verified | migrate + seed via env, CI runs, `scripts/demo.sh` |
 | 3 | Monitoring | Dashboards and alerts live; alerts tested | Yes | Planned | MON-001 – MON-006 |
 | 4 | Monitoring | Synthetic check covers the main journey | Yes | Planned | observability §2 |
 | 5 | Incidents | On-call (solo), escalation and runbooks in place | Yes | Documented | [Incident Management](incident-management.md) |
 | 6 | Incidents | Communication templates ready | No | Documented | incident §4 |
-| 7 | Recovery | Backups running; restore tested within RPO/RTO | Yes | **Not yet — M8** | [Backup & Recovery](backup-and-recovery.md) |
+| 7 | Recovery | Backups running; restore tested within RPO/RTO | Yes | Restore rehearsal recorded 2026-12-18 | `pg_dump` → `peopleos_restore`, counts matched |
 | 8 | Security | Security tests complete; no open Critical findings | Yes | Planned | [Security Test Plan](../07-quality/security-test-plan.md) |
 | 9 | Security | Access to the demo host limited and audited | Yes | Planned | environment-strategy |
 | 10 | Privacy | Privacy notices and data-subject processes ready | Yes | **Not applicable — no real data** | privacy-requirements |
-| 11 | Performance | Load targets met (NFR-004, NFR-007) | Yes | Planned | performance-test-plan |
+| 11 | Performance | Load targets met (NFR-004, NFR-007) | Yes | Smoke passed: 50 rps, 0 errors, p95 2 ms | Go smoke DEC-047; not a capacity test |
 | 12 | Capacity | Host capacity and DB connections verified | No | Planned | infrastructure-and-scalability |
 | 13 | Dependencies | Vendor limits and contacts confirmed | No | **N/A — no vendors** | — |
-| 14 | Support | Documentation and known issues ready | Yes | Planned | launch-and-support-plan |
+| 14 | Support | Documentation and known issues ready | Yes | Demo command and limits documented | repository READMEs, QE handoff |
 | 15 | Business | Billing, legal terms, pricing live | No | **N/A — not commercial** | — |
-| 16 | Analytics | Events and dashboards verified for launch metrics | No | Planned | event-tracking-plan |
+| 16 | Analytics | Events and dashboards verified for launch metrics | No | Events emitted to logs and `/metrics`; no external dashboard (accepted) | detail in observability strategy |
 | 17 | Documentation | Runbooks and architecture docs current | No | In progress | — |
 | 18 | People | Launch roles and availability confirmed | No | Solo operator | — |
 

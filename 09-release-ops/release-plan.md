@@ -62,20 +62,19 @@ applies_to: [enterprise, web]
 - [ ] [Operational Readiness](operational-readiness.md) checklist complete.
 - [ ] Support and documentation ready.
 
-### 3.2 Evidence recorded 2026-12-13 (updated)
+### 3.2 Evidence recorded (2026-12-18)
 
 | Item | State | Note |
 |---|---|---|
-| Backend `check` workflow | Recorded, green | CI run `49237266316`: build, unit, integration, isolation, lint, `govulncheck`, gitleaks, image build |
-| Frontend `check` workflow | Recorded, green | CI run `49233884547` job `check`: `tsc`, ESLint, 14 Vitest tests, production build, image build |
-| Demo seed | Recorded | Departments, positions, employees, manager links and the three active definitions; seed tests assert counts and idempotency |
-| Documentation checks | Recorded | `sdf-check`: 0 errors, 0 warnings |
-| One-command stack | **Not proven** | Local `docker compose build` exceeded ten minutes on image download; the CI e2e job was cancelled after more than 25 minutes stuck in the same build step. `docker compose config` passes and both images build in their own CI jobs |
-| Scripted demo journeys | **Specified, not executed** | Five Playwright journeys plus axe assertions are committed; the e2e job has not completed a green run |
-| Accessibility | **Not executed** | axe assertions exist in the journey specs; no run has completed |
-| Performance (NFR-004) | **Exception recorded** | k6 is not installed in the environment; `perf/smoke.js` exists and DEC-045 allows a recorded exception, not a result claim |
-| Rollback / restore rehearsal | **Not performed** | The demo environment is recreated, not rolled back; restore into a temporary database is still open |
-| Go/no-go decision | **Go with conditions** (DEC-044) | Conditions: a green compose+e2e run, a recorded restore rehearsal, and recorded a11y/perf results. This is a solo demonstration decision, not an independent approval |
+| Backend `check` workflow | Pass | CI run `50307912799` on `1105903`: build, unit, integration, isolation, lint, `govulncheck`, gitleaks, image build |
+| Frontend `check` workflow | Pass | CI run `50308086190` job `check`: `tsc`, ESLint, 14 Vitest tests, production build, image build |
+| One-command demo (native) | Pass | `scripts/demo.sh` (DEC-046) starts Postgres, migrates, seeds, runs the API and serves the built web client on `:4173`; `/readyz` and login through the proxy returned 200 |
+| Scripted demo journeys | Pass | Eight Playwright tests (five journeys + login spec) green locally against `demo-local` and in CI run `50308086190` job `e2e` |
+| Accessibility | Pass (axe) | axe-core assertions on login and Pending Approvals report no serious or critical violations; a manual keyboard pass is recorded in the QE handoff as reviewed, not audited |
+| Performance (NFR-004) | Pass (smoke) | Go smoke (DEC-047), 50 rps for 2 minutes: 6000 requests, 0 errors, p95 2 ms against the local stack |
+| Restore rehearsal | Pass | `pg_dump` before a mutation, restore into `peopleos_restore`: counts matched (6 employees, 34 audit rows, 4 departments); `/readyz` and login returned 200 against the restored database |
+| Container `docker compose` path | **Not proven** | The image path builds in CI but was not run end to end; the native one-command path is the rehearsed demo environment |
+| Go/no-go decision | **Go (demonstration release)** | DEC-048. Limits: single host, no production environment, no a11y conformance claim, no 24/7 support, solo review (RISK-07), container path unproven |
 
 ## 4. Go / no-go criteria
 
@@ -91,7 +90,7 @@ applies_to: [enterprise, web]
 | Rollback tested | Yes | Rehearsal log | |
 | Open High risks | Accepted with mitigation | [Risk Register](../06-project-mgmt/risk-register.md) | |
 
-**Decision:** ☐ Go · ☐ Conditional go · ☐ No-go — by product manager.
+**Decision:** ☑ Go (demonstration release) — product manager, 2026-12-18, DEC-048. Conditions of DEC-044 are recorded in §3.2; structural limits remain listed.
 
 ## 5. Schedule
 
