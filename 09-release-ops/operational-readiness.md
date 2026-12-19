@@ -22,7 +22,7 @@ applies_to: [enterprise, web]
 
 | # | Area | Check | Critical? | Status | Evidence / owner |
 |---|---|---|---|---|---|
-| 1 | Deployment | Deployment and rollback rehearsed in the demo environment | Yes | Restore rehearsed; environment recreated, not rolled back | `scripts/demo.sh`, release plan §3.2 |
+| 1 | Deployment | Deployment and rollback rehearsed in the demo environment | Yes | Native and container paths rehearsed; restore recorded; environment recreated, not rolled back | `scripts/demo.sh`, `scripts/demo-container.sh`, release plan §3.2 |
 | 2 | Deployment | Configuration, secrets and migrations verified | Yes | Verified | migrate + seed via env, CI runs, `scripts/demo.sh` |
 | 3 | Monitoring | Dashboards and alerts live; alerts tested | Yes | Planned | MON-001 – MON-006 |
 | 4 | Monitoring | Synthetic check covers the main journey | Yes | Planned | observability §2 |

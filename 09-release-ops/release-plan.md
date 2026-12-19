@@ -73,7 +73,7 @@ applies_to: [enterprise, web]
 | Accessibility | Pass (axe) | axe-core assertions on login and Pending Approvals report no serious or critical violations; a manual keyboard pass is recorded in the QE handoff as reviewed, not audited |
 | Performance (NFR-004) | Pass (smoke) | Go smoke (DEC-047), 50 rps for 2 minutes: 6000 requests, 0 errors, p95 2 ms against the local stack |
 | Restore rehearsal | Pass | `pg_dump` before a mutation, restore into `peopleos_restore`: counts matched (6 employees, 34 audit rows, 4 departments); `/readyz` and login returned 200 against the restored database |
-| Container `docker compose` path | **Not proven** | The image path builds in CI but was not run end to end; the native one-command path is the rehearsed demo environment |
+| Container `docker compose` path | Pass | `make demo-container` (DEC-049) built the runtime images and started the stack in 14 seconds; `/readyz` and proxy login returned 200, and the eight Playwright journeys passed against `http://localhost:8080` |
 | Go/no-go decision | **Go (demonstration release)** | DEC-048. Limits: single host, no production environment, no a11y conformance claim, no 24/7 support, solo review (RISK-07), container path unproven |
 
 ## 4. Go / no-go criteria
@@ -90,7 +90,7 @@ applies_to: [enterprise, web]
 | Rollback tested | Yes | Rehearsal log | |
 | Open High risks | Accepted with mitigation | [Risk Register](../06-project-mgmt/risk-register.md) | |
 
-**Decision:** ☑ Go (demonstration release) — product manager, 2026-12-18, DEC-048. Conditions of DEC-044 are recorded in §3.2; structural limits remain listed.
+**Decision:** ☑ Go (demonstration release) — product manager, 2026-12-18, DEC-048; container path closed 2026-12-19. Structural limits remain listed.
 
 ## 5. Schedule
 
