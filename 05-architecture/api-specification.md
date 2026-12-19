@@ -84,8 +84,10 @@ REST over JSON, versioned in the path. The OpenAPI document generated from the c
 | API-045 | PATCH | `/leave-types/{id}` | Rename or change annual days | `leave-policy:manage` |
 | API-046 | DELETE | `/leave-types/{id}` | Soft-delete an unused type; `409 LEAVE_TYPE_IN_USE` when referenced | `leave-policy:manage` |
 | API-047 | GET | `/roles` | Roles with granted permission keys and user counts | `role:read` |
+
+System roles (`is_system`) reject `PATCH /roles/{id}` and `PUT /roles/{id}/permissions` with `409 ROLE_SYSTEM` (DEC-059).
 | API-048 | GET | `/audit-logs/export` | Audit CSV with a SHA-256 checksum header (DEC-055) | `audit:read`, tenant scope |
-| API-049 | GET | `/audit-logs/verify` | Verify the audit hash chain and report the first broken entry | `audit:read`, tenant scope |
+| API-049 | GET | `/audit-logs/verify` | Verify the audit hash chain; reports checked, unchained, ok and the first broken entry | `audit:read`, tenant scope |
 
 Administrative endpoints (API-021 to API-037) follow the same scope predicate: the tenant comes from the session, never from the request body. Role and organisation administration is the Foundation surface. The reset flow uses a single-use token bound to one user, not an account identifier supplied by the caller.
 
