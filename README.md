@@ -4,7 +4,8 @@ PeopleOS is an **enterprise HR operations and workflow management platform**: on
 
 This repository contains the **planning documents** for that product, written against the [Digital Product Planning Framework](https://github.com/RakhaYandra/dpp). It is a planning artifact, not an application: there is no runnable code here.
 
-- **77 documents** across 11 domains plus one enterprise package (76 Markdown, 1 manifest).
+- **77 planning documents** across 11 domains plus one enterprise package, with two `AGENTS.md` navigation files and one HTML prototype. The Markdown count including README and attribution is 81.
+- The repository also has an [AGENTS.md](AGENTS.md) navigation layer for AI agents; implementation prompts and skills live in SDF.
 - Every document carries front-matter (`id`, `domain`, `tier`, `status`, `depends_on`, `feeds`, …) and a `## Completion Criteria` section.
 - The set validates cleanly: metadata, links and traceability all report **0 errors, 0 warnings**.
 - The R1 release plan records **Go (demonstration release)** as of 2026-12-18; the demo and its limits are in [09-release-ops/release-plan.md](09-release-ops/release-plan.md).
@@ -30,7 +31,7 @@ The five personas are System Administrator (PER-01), HR Administrator (PER-02), 
 | [01 Discovery](01-discovery/) | [Product Brief](01-discovery/product-brief.md) · [Personas](01-discovery/persona.md) · [Market Research](01-discovery/market-research.md) · [Competitor Analysis](01-discovery/competitor-analysis.md) · [Opportunity Assessment](01-discovery/opportunity-assessment.md) · [User Research](01-discovery/user-research.md) · [Assumption Map](01-discovery/assumption-map.md) |
 | [02 Strategy](02-strategy/) | [Vision & Value Proposition](02-strategy/vision-and-value-proposition.md) · [Goals & Metrics](02-strategy/goals-and-metrics.md) · [MVP & Prioritization](02-strategy/mvp-and-prioritization.md) · [Roadmap](02-strategy/roadmap.md) · [Business Model](02-strategy/business-model.md) |
 | [03 Requirements](03-requirements/) | [PRD](03-requirements/prd.md) · [User Stories](03-requirements/user-stories.md) · [Business Rules](03-requirements/business-rules.md) · [Non-Functional Requirements](03-requirements/non-functional-requirements.md) · [Use Cases](03-requirements/use-cases.md) · [Traceability Matrix](03-requirements/requirements-traceability-matrix.md) |
-| [04 UX/UI](04-ux-ui/) | [Information Architecture](04-ux-ui/information-architecture.md) · [User Flows](04-ux-ui/user-flow.md) · [Wireframe Spec](04-ux-ui/wireframe-spec.md) · [UI Design & Prototype](04-ux-ui/ui-design.md) · [Design System](04-ux-ui/design-system.md) · [Accessibility & Responsive](04-ux-ui/accessibility-and-responsive.md) · [Prototype Review](04-ux-ui/prototype-review.md) |
+| [04 UX/UI](04-ux-ui/) | [Information Architecture](04-ux-ui/information-architecture.md) · [User Flows](04-ux-ui/user-flow.md) · [Wireframe Spec](04-ux-ui/wireframe-spec.md) · [UI Design & Prototype](04-ux-ui/ui-design.md) · [Interactive Prototype](04-ux-ui/ui-prototype.html) · [Design System](04-ux-ui/design-system.md) · [Accessibility & Responsive](04-ux-ui/accessibility-and-responsive.md) · [Prototype Review](04-ux-ui/prototype-review.md) |
 | [05 Architecture](05-architecture/) | [Architecture Overview](05-architecture/architecture-overview.md) · [ADRs](05-architecture/adr.md) · [Data Model](05-architecture/data-model.md) · [API Specification](05-architecture/api-specification.md) · [Authentication & Authorization](05-architecture/authentication-authorization.md) · [Component Design](05-architecture/component-design.md) · [Integration Specification](05-architecture/integration-specification.md) · [Technology Stack](05-architecture/technology-stack.md) · [Infrastructure & Scalability](05-architecture/infrastructure-and-scalability.md) |
 | [06 Project Management](06-project-mgmt/) | [Project Charter](06-project-mgmt/project-charter.md) · [Milestone Plan](06-project-mgmt/milestone-plan.md) · [WBS](06-project-mgmt/wbs.md) · [Sprint Planning](06-project-mgmt/sprint-planning.md) · [Resource Plan](06-project-mgmt/resource-plan.md) · [Risk Register](06-project-mgmt/risk-register.md) · [Communication Plan](06-project-mgmt/communication-plan.md) · [Working Agreements](06-project-mgmt/working-agreements.md) |
 | [07 Quality](07-quality/) | [Test Strategy](07-quality/test-strategy.md) · [Test Plan](07-quality/test-plan.md) · [Test Scenarios](07-quality/test-scenarios.md) · [Test Cases](07-quality/test-case.md) · [Performance Test Plan](07-quality/performance-test-plan.md) · [Security Test Plan](07-quality/security-test-plan.md) · [Test Data Management](07-quality/test-data-management.md) · [UAT Plan](07-quality/uat-plan.md) |
@@ -64,6 +65,7 @@ The framework ships validator scripts. From a checkout of the framework that als
 python3 scripts/validate-metadata   /path/to/peopleos-dpp
 python3 scripts/check-links         /path/to/peopleos-dpp
 python3 scripts/check-traceability  /path/to/peopleos-dpp
+python3 scripts/check-agents
 ```
 
 Expected result on `main`: each script prints `0 error(s), 0 warning(s)`. The traceability script additionally confirms that every `Must` functional requirement has a story, every story has acceptance criteria, and every acceptance criterion is covered by a test scenario.

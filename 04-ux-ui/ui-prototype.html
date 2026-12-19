@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PeopleOS — interactive prototype</title>
+<style>
+  :root {
+    --surface: #f7f6f2;
+    --surface-raised: #ffffff;
+    --surface-sunken: #ecebe5;
+    --border: #d5d3ca;
+    --border-strong: #8b887d;
+    --text: #1a1a18;
+    --text-muted: #55534c;
+    --text-inverse: #ffffff;
+    --accent: #1f4e3d;
+    --accent-hover: #17392d;
+    --danger: #a4261d;
+    --success: #166534;
+    --warning: #8a5a00;
+    --radius: 4px;
+    --space: 16px;
+  }
+  :root[data-theme="dark"] {
+    --surface: #171917;
+    --surface-raised: #222521;
+    --surface-sunken: #101210;
+    --border: #3b403a;
+    --border-strong: #8f958b;
+    --text: #f2f1ec;
+    --text-muted: #c2c5bd;
+    --text-inverse: #101210;
+    --accent: #9ad9bb;
+    --accent-hover: #b3e5cc;
+    --danger: #ffb4ab;
+    --success: #86efac;
+    --warning: #f2c14e;
+  }
+  * { box-sizing: border-box; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+  body {
+    margin: 0;
+    background: var(--surface);
+    color: var(--text);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, h2:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .skip-link {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--surface-raised); padding: 12px 16px; z-index: 2;
+  }
+  .skip-link:focus { left: 8px; top: 8px; }
+  header { border-bottom: 1px solid var(--border); background: var(--surface-raised); }
+  .bar {
+    max-width: 1180px; margin: 0 auto; padding: var(--space) 24px;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  }
+  .name { font-size: 20px; font-weight: 700; }
+  .badge {
+    font-size: 13px; border: 1px solid var(--border-strong); border-radius: 999px;
+    padding: 2px 10px; color: var(--text-muted);
+  }
+  nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  nav[aria-label="Prototype screens"] { max-width: 720px; }
+  button {
+    min-height: 40px; padding: 8px 12px;
+    border: 1px solid var(--border-strong); border-radius: var(--radius);
+    background: var(--surface-raised); color: var(--text);
+    font: inherit; cursor: pointer;
+  }
+  button:hover { background: var(--surface-sunken); }
+  button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--text-inverse); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--text-inverse); }
+  button.primary:hover { background: var(--accent-hover); }
+  button.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+  button.quiet { border-color: var(--border); }
+  main { max-width: 1180px; margin: 0 auto; padding: 28px 24px 64px; }
+  h2 { font-size: 24px; line-height: 1.3; margin: 0 0 8px; }
+  h3 { font-size: 18px; line-height: 1.4; margin: 0 0 8px; }
+  .lede { color: var(--text-muted); max-width: 72ch; margin: 0 0 20px; }
+  .note { color: var(--text-muted); font-size: 14px; margin: 0 0 20px; }
+  .panel {
+    background: var(--surface-raised); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px; margin-bottom: 20px;
+  }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+  .stat { background: var(--surface-sunken); border-radius: var(--radius); padding: 14px; }
+  .stat strong { display: block; font-size: 26px; }
+  .stat span { color: var(--text-muted); font-size: 14px; }
+  .table-wrap { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { font-size: 14px; color: var(--text-muted); }
+  .tag { display: inline-block; border: 1px solid var(--border-strong); border-radius: 999px; padding: 1px 9px; font-size: 13px; }
+  .tag.ok { border-color: var(--success); color: var(--success); }
+  .tag.warn { border-color: var(--warning); color: var(--warning); }
+  .tag.bad { border-color: var(--danger); color: var(--danger); }
+  .state-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; align-items: center; }
+  label { display: block; font-weight: 600; margin: 12px 0 6px; }
+  input, select, textarea {
+    width: 100%; max-width: 460px; min-height: 40px; padding: 7px 10px;
+    border: 1px solid var(--border-strong); border-radius: var(--radius);
+    background: var(--surface-raised); color: var(--text); font: inherit;
+  }
+  textarea { min-height: 76px; }
+  .feedback { min-height: 22px; margin: 14px 0 0; font-weight: 600; }
+  .error-text { color: var(--danger); }
+  .success-text { color: var(--success); }
+  .two-col { display: grid; gap: 20px; grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr); }
+  .perm { display: inline-flex; align-items: center; gap: 6px; margin: 0 14px 8px 0; font-weight: 400; }
+  .perm input { width: auto; min-height: 0; }
+  .timeline { list-style: none; padding: 0; margin: 0; }
+  .timeline li { border-left: 2px solid var(--border-strong); padding: 0 0 14px 14px; }
+  .timeline li:last-child { border-color: transparent; padding-bottom: 0; }
+  footer { border-top: 1px solid var(--border); color: var(--text-muted); font-size: 14px; }
+  footer p { max-width: 1180px; margin: 0 auto; padding: 16px 24px; }
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    .bar { padding: 12px 16px; }
+    main { padding: 20px 16px 48px; }
+    .panel { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header>
+  <div class="bar">
+    <div>
+      <span class="name">PeopleOS</span>
+      <span class="badge">Reference prototype — not user-tested</span>
+    </div>
+    <button type="button" id="theme-toggle">Use dark theme</button>
+  </div>
+  <div class="bar" style="padding-top:0">
+    <nav aria-label="Prototype screens" id="screen-nav">
+      <button type="button" data-screen="dashboard" aria-pressed="true">Dashboard</button>
+      <button type="button" data-screen="employees" aria-pressed="false">Employees</button>
+      <button type="button" data-screen="employee" aria-pressed="false">Employee profile</button>
+      <button type="button" data-screen="onboarding" aria-pressed="false">Onboarding</button>
+      <button type="button" data-screen="requests" aria-pressed="false">Requests</button>
+      <button type="button" data-screen="request" aria-pressed="false">Request detail</button>
+      <button type="button" data-screen="approvals" aria-pressed="false">Approvals</button>
+      <button type="button" data-screen="workflows" aria-pressed="false">Workflows</button>
+      <button type="button" data-screen="leave" aria-pressed="false">Leave</button>
+      <button type="button" data-screen="audit" aria-pressed="false">Audit</button>
+      <button type="button" data-screen="roles" aria-pressed="false">Roles</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section id="screen-dashboard" data-panel="dashboard" aria-labelledby="dashboard-title">
+    <h2 id="dashboard-title" tabindex="-1">Dashboard — S-01</h2>
+    <p class="lede">What needs attention today. Every number is scoped to the signed-in role and tenant.</p>
+    <div class="grid">
+      <div class="stat"><strong>42</strong><span>Headcount in scope</span></div>
+      <div class="stat"><strong>6</strong><span>My pending approvals</span></div>
+      <div class="stat"><strong>3</strong><span>Requests in review</span></div>
+      <div class="stat"><strong>1</strong><span>Approved this week</span></div>
+    </div>
+    <div class="panel" style="margin-top:20px">
+      <h3>Requests by status</h3>
+      <p><span class="tag warn">submitted 2</span> <span class="tag">in review 3</span> <span class="tag ok">approved 1</span> <span class="tag bad">rejected 0</span></p>
+      <p class="note">Sections the signed-in role cannot read are omitted, not shown empty.</p>
+    </div>
+  </section>
+
+  <section id="screen-employees" data-panel="employees" aria-labelledby="employees-title" hidden>
+    <h2 id="employees-title" tabindex="-1">Employee directory — S-02</h2>
+    <p class="lede">Find a person and open the record. Search is scoped by the caller's employee scope.</p>
+    <div class="panel">
+      <div class="state-switch" aria-label="Employee list states">
+        <button type="button" data-state="default" aria-pressed="true">Default</button>
+        <button type="button" data-state="loading" aria-pressed="false">Loading</button>
+        <button type="button" data-state="empty" aria-pressed="false">Empty</button>
+        <button type="button" data-state="error" aria-pressed="false">Error</button>
+      </div>
+      <div data-state-panel="default">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Employee</th><th scope="col">Department</th><th scope="col">Status</th></tr></thead>
+            <tbody>
+              <tr><td><a href="#employee" data-goto="employee">Ayu Prameswari · E-001</a></td><td>People Operations</td><td><span class="tag ok">active</span></td></tr>
+              <tr><td><a href="#employee" data-goto="employee">Bima Santoso · E-002</a></td><td>Engineering</td><td><span class="tag ok">active</span></td></tr>
+              <tr><td><a href="#employee" data-goto="employee">Citra Halim · E-003</a></td><td>Finance</td><td><span class="tag warn">on leave</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div data-state-panel="loading" hidden><p role="status">Loading employees…</p></div>
+      <div data-state-panel="empty" hidden><p>No employees match this search. Clear the filters or widen the scope.</p></div>
+      <div data-state-panel="error" hidden><p class="error-text">The directory could not load. Retry; if it persists, check your scope with an administrator.</p></div>
+    </div>
+  </section>
+
+  <section id="screen-employee" data-panel="employee" aria-labelledby="employee-title" hidden>
+    <h2 id="employee-title" tabindex="-1">Employee profile — S-03</h2>
+    <p class="lede">One authoritative record, with employment history. Sensitive fields change only through an approved request.</p>
+    <div class="two-col">
+      <div class="panel">
+        <h3>Ayu Prameswari</h3>
+        <dl>
+          <dt>Employee number</dt><dd>E-001</dd>
+          <dt>Work email</dt><dd>ayu@acme.test</dd>
+          <dt>Department / position</dt><dd>People Operations · HR Partner</dd>
+          <dt>Manager</dt><dd>Bima Santoso</dd>
+          <dt>Status</dt><dd><span class="tag ok">active</span></dd>
+        </dl>
+      </div>
+      <div class="panel">
+        <h3>Actions</h3>
+        <p class="note">Changing department, position, manager, name or work email creates a request. The record updates only after approval.</p>
+        <div class="actions">
+          <button type="button" class="primary" data-goto="onboarding">Request a change</button>
+          <button type="button" class="quiet">View history</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-onboarding" data-panel="onboarding" aria-labelledby="onboarding-title" hidden>
+    <h2 id="onboarding-title" tabindex="-1">Onboarding request — S-04</h2>
+    <p class="lede">Create the request, then hand it to the ordered approval chain. Nothing is written to the employee record yet.</p>
+    <div class="panel">
+      <form id="onboarding-form" novalidate>
+        <label for="onboarding-name">Full name</label>
+        <input id="onboarding-name" type="text" value="Dewi Lestari" autocomplete="off">
+        <label for="onboarding-email">Work email</label>
+        <input id="onboarding-email" type="email" value="dewi@acme.test" autocomplete="off">
+        <label for="onboarding-department">Department</label>
+        <select id="onboarding-department"><option>Engineering</option><option>People Operations</option><option>Finance</option></select>
+        <div class="actions"><button type="submit" class="primary">Submit for approval</button></div>
+        <p class="feedback" id="onboarding-feedback" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="screen-requests" data-panel="requests" aria-labelledby="requests-title" hidden>
+    <h2 id="requests-title" tabindex="-1">Requests — S-11</h2>
+    <p class="lede">Requests the caller may read. Open one to see its timeline; approval actions appear only for the active approver.</p>
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Type</th><th scope="col">Status</th><th scope="col">Submitted</th><th scope="col"><span class="sr-only">Open</span></th></tr></thead>
+          <tbody>
+            <tr><td>Onboarding</td><td><span class="tag warn">in review</span></td><td>2026-12-18 09:14</td><td><a href="#request" data-goto="request">Open</a></td></tr>
+            <tr><td>Leave</td><td><span class="tag ok">approved</span></td><td>2026-12-16 15:02</td><td><a href="#request" data-goto="request">Open</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-request" data-panel="request" aria-labelledby="request-title" hidden>
+    <h2 id="request-title" tabindex="-1">Request detail — S-05</h2>
+    <p class="lede">The approval-critical screen. Decide once; the server refuses a second decision even under concurrency.</p>
+    <div class="panel">
+      <div class="state-switch" aria-label="Request states">
+        <button type="button" data-state="default" aria-pressed="true">Default</button>
+        <button type="button" data-state="conflict" aria-pressed="false">Conflict</button>
+        <button type="button" data-state="terminal" aria-pressed="false">Terminal</button>
+        <button type="button" data-state="error" aria-pressed="false">Error</button>
+      </div>
+
+      <div data-state-panel="default">
+        <div class="two-col">
+          <div>
+            <h3>Onboarding — Dewi Lestari</h3>
+            <dl>
+              <dt>Requester</dt><dd>Ayu Prameswari</dd>
+              <dt>Current step</dt><dd>Step 1 of 2 — Department Manager</dd>
+              <dt>Status</dt><dd><span class="tag warn">in review</span></dd>
+            </dl>
+            <h3 style="margin-top:18px">Fields</h3>
+            <p>Department: Engineering<br>Work email: dewi@acme.test<br>Manager: Bima Santoso</p>
+          </div>
+          <aside aria-label="Decision">
+            <h3>Decision</h3>
+            <p class="note">You are the active approver. Rejecting requires a reason.</p>
+            <label for="reject-reason">Reason (required when rejecting)</label>
+            <textarea id="reject-reason" placeholder="Name the problem and what must change"></textarea>
+            <div class="actions">
+              <button type="button" class="danger" id="reject-button">Reject request</button>
+              <button type="button" class="primary" id="approve-button">Approve request</button>
+            </div>
+            <p class="feedback" id="decision-feedback" role="status"></p>
+          </aside>
+        </div>
+        <ol class="timeline" style="margin-top:18px">
+          <li><strong>Submitted</strong> · 2026-12-18 09:14 · Ayu Prameswari</li>
+          <li><strong>In review</strong> · step 1 waiting on Department Manager</li>
+        </ol>
+      </div>
+
+      <div data-state-panel="conflict" hidden>
+        <p class="tag bad">Already decided</p>
+        <p style="margin-top:12px">This task was decided by Bima Santoso at 09:31. Decision controls are disabled; reload to see the outcome.</p>
+        <div class="actions"><button type="button" data-reset-state>Reload</button></div>
+      </div>
+
+      <div data-state-panel="terminal" hidden>
+        <p><span class="tag ok">Approved</span> by Bima Santoso · 2026-12-18 09:31</p>
+        <p class="note">The employee record now reflects the approved fields. A correction is a new request, not an edit.</p>
+      </div>
+
+      <div data-state-panel="error" hidden>
+        <p class="error-text">The request could not load. Retry; a partial payload is never shown.</p>
+        <div class="actions"><button type="button" data-reset-state>Retry</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-approvals" data-panel="approvals" aria-labelledby="approvals-title" hidden>
+    <h2 id="approvals-title" tabindex="-1">Pending approvals — S-06</h2>
+    <p class="lede">The queue only contains tasks assigned to the caller, ordered by age.</p>
+    <div class="panel">
+      <div class="state-switch" aria-label="Approval queue states">
+        <button type="button" data-state="default" aria-pressed="true">Default</button>
+        <button type="button" data-state="loading" aria-pressed="false">Loading</button>
+        <button type="button" data-state="empty" aria-pressed="false">Empty</button>
+        <button type="button" data-state="error" aria-pressed="false">Error</button>
+      </div>
+      <div data-state-panel="default">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Request</th><th scope="col">Requester</th><th scope="col">Age</th><th scope="col"><span class="sr-only">Open</span></th></tr></thead>
+            <tbody>
+              <tr><td>Onboarding — Dewi Lestari</td><td>Ayu Prameswari</td><td>2 working days</td><td><a href="#request" data-goto="request">Open</a></td></tr>
+              <tr><td>Employee change — Bima Santoso</td><td>Bima Santoso</td><td>1 working day</td><td><a href="#request" data-goto="request">Open</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div data-state-panel="loading" hidden><p role="status">Loading pending approvals…</p></div>
+      <div data-state-panel="empty" hidden><p>No approvals waiting. Nothing is assigned to you right now.</p></div>
+      <div data-state-panel="error" hidden><p class="error-text">The queue could not load. Retry before assuming the queue is empty.</p></div>
+    </div>
+  </section>
+
+  <section id="screen-workflows" data-panel="workflows" aria-labelledby="workflows-title" hidden>
+    <h2 id="workflows-title" tabindex="-1">Workflow configuration — S-07</h2>
+    <p class="lede">Ordered steps with approver rules. A new version does not move running requests: they keep the version they started with.</p>
+    <div class="two-col">
+      <div class="panel">
+        <h3>Onboarding · version 3 (active)</h3>
+        <ol>
+          <li>Step 1 — Department manager <span class="tag">manager</span></li>
+          <li>Step 2 — HR administrator <span class="tag">role: HR Administrator</span></li>
+        </ol>
+        <div class="actions">
+          <button type="button" class="quiet">Move up</button>
+          <button type="button" class="quiet">Move down</button>
+          <button type="button" class="primary" id="activate-workflow">Activate new version</button>
+        </div>
+        <p class="feedback" id="workflow-feedback" role="status"></p>
+      </div>
+      <div class="panel">
+        <h3>Validation</h3>
+        <p>A rule that resolves to nobody is rejected inline before saving.</p>
+        <p class="tag bad">role: Payroll — no holder</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-leave" data-panel="leave" aria-labelledby="leave-title" hidden>
+    <h2 id="leave-title" tabindex="-1">Leave — S-08</h2>
+    <p class="lede">Balances come from the ledger. A submission reserves nothing; the debit happens on final approval.</p>
+    <div class="two-col">
+      <div class="panel">
+        <h3>Balances</h3>
+        <table>
+          <thead><tr><th scope="col">Type</th><th scope="col">Available</th></tr></thead>
+          <tbody><tr><td>Annual</td><td>9 days</td></tr><tr><td>Sick</td><td>12 days</td></tr></tbody>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>Request leave</h3>
+        <form id="leave-form">
+          <label for="leave-from">From</label><input id="leave-from" type="date" value="2026-12-21">
+          <label for="leave-to">To</label><input id="leave-to" type="date" value="2026-12-23">
+          <div class="actions"><button type="submit" class="primary">Submit leave</button></div>
+          <p class="feedback" id="leave-feedback" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-audit" data-panel="audit" aria-labelledby="audit-title" hidden>
+    <h2 id="audit-title" tabindex="-1">Audit log — S-09</h2>
+    <p class="lede">Append-only events with actor, action and before/after values. The chain proves consistency from the first hashed row.</p>
+    <div class="panel">
+      <div class="actions" style="margin-top:0">
+        <button type="button" class="quiet" id="verify-chain">Verify chain</button>
+        <button type="button" class="quiet" id="export-audit">Export CSV</button>
+      </div>
+      <p class="feedback" id="audit-feedback" role="status"></p>
+      <div class="table-wrap" style="margin-top:12px">
+        <table>
+          <thead><tr><th scope="col">Time</th><th scope="col">Actor</th><th scope="col">Action</th><th scope="col">Entity</th></tr></thead>
+          <tbody>
+            <tr><td>2026-12-18 09:31</td><td>Bima Santoso</td><td>request.approved</td><td>request · 8f2c</td></tr>
+            <tr><td>2026-12-18 09:14</td><td>Ayu Prameswari</td><td>request.submitted</td><td>request · 8f2c</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-roles" data-panel="roles" aria-labelledby="roles-title" hidden>
+    <h2 id="roles-title" tabindex="-1">Roles and permissions — S-10</h2>
+    <p class="lede">Non-system roles are editable. System roles are managed by the seed and stay read-only.</p>
+    <div class="panel">
+      <div class="state-switch" aria-label="Role matrix states">
+        <button type="button" data-state="default" aria-pressed="true">Editable role</button>
+        <button type="button" data-state="system" aria-pressed="false">System role</button>
+        <button type="button" data-state="error" aria-pressed="false">Error</button>
+      </div>
+      <div data-state-panel="default">
+        <h3>Internal Auditor</h3>
+        <p><label class="perm"><input type="checkbox" checked> audit read</label><label class="perm"><input type="checkbox" checked> employee read</label><label class="perm"><input type="checkbox"> role update</label></p>
+        <div class="actions"><button type="button" class="primary" id="save-role">Save permissions</button></div>
+        <p class="feedback" id="role-feedback" role="status"></p>
+      </div>
+      <div data-state-panel="system" hidden>
+        <h3>System Administrator</h3>
+        <p><label class="perm"><input type="checkbox" checked disabled> role update</label><label class="perm"><input type="checkbox" checked disabled> audit read</label></p>
+        <p class="note">System role — managed by the seed; read-only here.</p>
+      </div>
+      <div data-state-panel="error" hidden><p class="error-text">Unknown permission key. Nothing was saved.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>PeopleOS reference prototype · Built from the shipped screens and the state tables in <code>ui-design.md</code>. It is not user-tested and makes no external requests. Screen IDs match <code>wireframe-spec.md</code>.</p>
+</footer>
+
+<script>
+  const setPressed = (buttons, active) => buttons.forEach((button) => button.setAttribute("aria-pressed", String(button === active)));
+  const screenButtons = Array.from(document.querySelectorAll("#screen-nav [data-screen]"));
+  const screens = Array.from(document.querySelectorAll("[data-panel]"));
+  const goto = (name) => {
+    const target = document.getElementById("screen-" + name);
+    if (!target) return;
+    screens.forEach((screen) => { screen.hidden = screen !== target; });
+    setPressed(screenButtons, screenButtons.find((button) => button.dataset.screen === name));
+    target.querySelector("h2").focus();
+    document.getElementById("main").scrollIntoView({ block: "start" });
+  };
+  screenButtons.forEach((button) => button.addEventListener("click", () => goto(button.dataset.screen)));
+  document.querySelectorAll("[data-goto]").forEach((link) => {
+    link.addEventListener("click", (event) => { event.preventDefault(); goto(link.dataset.goto); });
+  });
+
+  document.querySelectorAll(".state-switch").forEach((switcher) => {
+    const scope = switcher.closest("section");
+    const buttons = Array.from(switcher.querySelectorAll("[data-state]"));
+    const panels = Array.from(scope.querySelectorAll("[data-state-panel]"));
+    const show = (name) => {
+      panels.forEach((panel) => { panel.hidden = panel.dataset.statePanel !== name; });
+      setPressed(buttons, buttons.find((button) => button.dataset.state === name));
+    };
+    buttons.forEach((button) => button.addEventListener("click", () => show(button.dataset.state)));
+    scope.querySelectorAll("[data-reset-state]").forEach((button) => button.addEventListener("click", () => show("default")));
+  });
+
+  const theme = document.getElementById("theme-toggle");
+  theme.addEventListener("click", () => {
+    const dark = document.documentElement.dataset.theme === "dark";
+    document.documentElement.dataset.theme = dark ? "light" : "dark";
+    theme.textContent = dark ? "Use dark theme" : "Use light theme";
+  });
+
+  const feedback = (id, text, kind = "") => {
+    const node = document.getElementById(id);
+    node.textContent = text;
+    node.className = "feedback " + kind;
+  };
+
+  document.getElementById("onboarding-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = document.getElementById("onboarding-name").value.trim();
+    if (!name) { feedback("onboarding-feedback", "Enter the employee's full name.", "error-text"); return; }
+    feedback("onboarding-feedback", "Submitted. The active approval step is now waiting on the department manager.", "success-text");
+  });
+
+  document.getElementById("approve-button").addEventListener("click", () => {
+    feedback("decision-feedback", "Approved. This was the final step; the employee record now reflects the change.", "success-text");
+  });
+  document.getElementById("reject-button").addEventListener("click", () => {
+    const reason = document.getElementById("reject-reason").value.trim();
+    if (!reason) { feedback("decision-feedback", "A rejection reason is required.", "error-text"); return; }
+    feedback("decision-feedback", "Rejected with the recorded reason. The requester is notified.", "success-text");
+  });
+
+  document.getElementById("activate-workflow").addEventListener("click", () => {
+    feedback("workflow-feedback", "Version 4 activated. Requests already running keep version 3.", "success-text");
+  });
+  document.getElementById("leave-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    feedback("leave-feedback", "Leave submitted. The balance is debited only if the final approval succeeds.", "success-text");
+  });
+  document.getElementById("verify-chain").addEventListener("click", () => {
+    feedback("audit-feedback", "Chain OK (39 entries, 0 predate the chain).", "success-text");
+  });
+  document.getElementById("export-audit").addEventListener("click", () => {
+    feedback("audit-feedback", "Exported audit-log.csv with a SHA-256 checksum. No file is written in the prototype.", "success-text");
+  });
+  document.getElementById("save-role").addEventListener("click", () => {
+    feedback("role-feedback", "Permissions saved for Internal Auditor.", "success-text");
+  });
+
+  document.querySelectorAll(".state-switch").forEach((switcher) => {
+    const first = switcher.querySelector('[data-state="default"]');
+    if (first) first.click();
+  });
+</script>
+</body>
+</html>

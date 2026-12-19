@@ -4,11 +4,11 @@ title: UI Design and Interactive Prototype — PeopleOS
 domain: 04-ux-ui
 tier: recommended
 status: draft
-version: 1.0.0
+version: 1.1.0
 owner: ux-designer
 contributors: [product-manager, frontend-engineer, qa-lead]
 created: 2026-11-29
-last_updated: 2026-11-29
+last_updated: 2026-12-19
 depends_on: [prd, persona, information-architecture, user-flow, design-system, accessibility-and-responsive]
 feeds: [wireframe-spec, prototype-review, test-scenarios, event-tracking-plan]
 applies_to: [enterprise, web]
@@ -16,7 +16,7 @@ applies_to: [enterprise, web]
 
 # UI Design and Interactive Prototype — PeopleOS
 
-> Written for this repository. Added when the source framework introduced `ui-design` as a core document (2026-11). The layout inventory lives in [Wireframe Specification](wireframe-spec.md) and the tokens in [Design System](design-system.md); this document records the screen-level decisions and state coverage those two do not. There is no interactive prototype artefact — that decision is recorded in [Prototype Review](prototype-review.md) and restated in §4.
+> Written for this repository. Added when the source framework introduced `ui-design` as a core document (2026-11). The layout inventory lives in [Wireframe Specification](wireframe-spec.md) and the tokens in [Design System](design-system.md); this document records the screen-level decisions and state coverage those two do not. The clickable reference is [`ui-prototype.html`](ui-prototype.html); its scope and limits are recorded in [Prototype Review](prototype-review.md) and §4.
 
 ## 1. Direction and inputs
 
@@ -110,15 +110,32 @@ These three screens carry the product's claim (approval integrity). Detail follo
 
 ## 4. Prototype artefact
 
-No interactive prototype exists. [Prototype Review](prototype-review.md) records this as `not-applicable` with the reasoning: the domain is narrow, the audience is defined, and there is no external user panel to test against for a portfolio artifact. The substitute is building the three approval-critical screens early and reviewing them against the state tables above.
+[`ui-prototype.html`](ui-prototype.html) is a clickable reference of the shipped screens, adapted from the framework starter rather than copied empty. It covers the ten screens in §2 and the approval-critical states in §3: default, conflict, terminal, empty, loading and error. It is a decision and review tool, not production code and not evidence of user testing.
 
 | | |
 |---|---|
-| File | None (decision recorded in [Prototype Review](prototype-review.md)) |
-| Alternative | Build-time review of S-05, S-06, S-07 against §3 state tables |
-| Reversal trigger | A design partner becomes available, or a screen proves ambiguous in build |
+| File | [`ui-prototype.html`](ui-prototype.html) — one file, inline CSS and vanilla JavaScript |
+| Format | No build step, no external assets, no network requests |
+| Status | Reference prototype built from the shipped UI; not user-tested (see [Prototype Review](prototype-review.md)) |
+| Open it | Open the file in a browser. No server is required. |
 
-Because there is no prototype file, the framework's `ui-prototype.html` starter is deliberately not copied into this repository — an empty starter would misrepresent readiness.
+Choices and reasons:
+
+| Choice | Reason |
+|---|---|
+| Same semantic tokens as the Design System | Review sees the real density and contrast, not an unrelated mock |
+| Screen switcher labelled with S-01 – S-11 | Review notes can point at the same IDs used in the wireframe and test scenarios |
+| State switches on the approval-critical screens | Conflict, terminal and error are the states that carry the integrity claim |
+| Motion limited to hover and focus | Review focuses on decisions, not animation |
+| Dark theme toggle | Confirms the tokens work in both themes; it is not a product requirement |
+
+Before review:
+
+- [x] Replace the starter placeholders with PeopleOS screen labels and content.
+- [x] Keep screen IDs aligned with §2 and the wireframe specification.
+- [x] Use the Design System tokens rather than starter values.
+- [x] Give every control a real action inside the prototype.
+- [x] Check keyboard use, narrow width and 200% zoom (recorded in [Prototype Review](prototype-review.md)).
 
 ## 5. Handoff to prototype review
 
@@ -129,6 +146,6 @@ When a prototype or the built screens reach review, use [Prototype Review](proto
 - [x] Direction is stated (via design-system), not left as "draft without direction".
 - [x] Every critical screen has a design block and a state table.
 - [x] Screen IDs match the wireframe spec and flows.
-- [x] The absence of a prototype file is explained, not presented as done.
+- [x] The prototype artefact exists, opens without a server, and its limits are stated.
 - [x] Every control has a real action, and each state names its cause and next action.
 - [x] Keyboard path and responsive behaviour are recorded per critical screen.

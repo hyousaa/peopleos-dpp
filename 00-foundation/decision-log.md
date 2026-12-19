@@ -4,11 +4,11 @@ title: Decision Log — PeopleOS
 domain: 00-foundation
 tier: mandatory
 status: approved
-version: 2.0.0
+version: 3.0.0
 owner: product-manager
 contributors: [architect, engineering-lead]
 created: 2026-11-26
-last_updated: 2026-12-13
+last_updated: 2026-12-19
 depends_on: [glossary]
 feeds: [adr, prd, mvp-and-prioritization, planning-readiness-review]
 applies_to: [enterprise, web]
@@ -102,6 +102,10 @@ Every document originating in source 2 carries this note in its body. Nothing fr
 | DEC-059 | 2026-12-19 | System roles are immutable through the API: update and permission replacement return `409 ROLE_SYSTEM`, as delete already did. Role create, rename, activate/deactivate and delete are exposed in the UI. | The demo baseline should not be editable by accident, and the seed stays the only writer of system roles. The UI previously let a user remove permissions that the seed would restore only on reseed. | A future admin flow needs an explicit “system role” creation path |
 | DEC-060 | 2026-12-19 | Tenant isolation is proven over HTTP with two tenants sharing an email: ambiguous login 409, wrong slug 401, cross-tenant ids 404, forged `tenant_id` query ignored, and audit lists stay inside the tenant. | Service-level tests existed; the contract that users experience was not exercised end to end. The test builds its own tenants instead of relying on the demo seed. | TS-040's full endpoint × role matrix remains open |
 | DEC-061 | 2026-12-19 | `make perf` is the rerunnable baseline: 50 rps for 60 s across approvals, employees, dashboard and notifications, asserting p95 < 500 ms and < 1% errors. Result on the demo host: 3000 requests, 0 errors, p95 1 ms. | The previous claim was not reproducible from a target and excluded newer endpoints. This is a baseline, not capacity or soak evidence. | TS-031/033/034 remain open; no production capacity claim |
+
+| DEC-063 | 2026-12-19 | Adopt the upstream DPP `9b5b33f` conventions: add a project AGENTS navigation layer and ship `04-ux-ui/ui-prototype.html` as a reference prototype of the built screens. This supersedes the earlier `prototype-review` `not-applicable` decision | The framework now ships an interactive prototype artefact for every profile, and the shipped UI gives enough real behaviour to make a clickable reference honest. The prototype records screen and state decisions; it is explicitly not user testing | A design partner runs task-based testing |
+| DEC-064 | 2026-12-19 | Adopt SDF `dc904a6`: record the new framework commit, add a project AGENTS entry point, and keep local copies of the eight prompts and four skills with project-relative links | The prompts and skills make the engineering loop loadable by agents; copying only the links layer keeps the project self-describing. Bodies stay upstream-identical so the fork is auditable | The project pins a newer SDF commit |
+| DEC-065 | 2026-12-19 | The Engineering Intake Manifest moves its pin from `4e7cf1f` to the DPP commit carrying DEC-063 and DEC-064. No requirement, API or data-model content changed, so engineering evidence and the R1 build are unaffected | The framework adoption and prototype are documentation changes; pinning them keeps the intake record traceable without pretending a requirement changed | The next requirement change moves the pin again |
 
 ## Open questions
 
