@@ -4,8 +4,8 @@ PeopleOS is an **enterprise HR operations and workflow management platform**: on
 
 This repository contains the **planning documents** for that product, written against the [Digital Product Planning Framework](https://github.com/RakhaYandra/dpp). It is a planning artifact, not an application: there is no runnable code here.
 
-- **77 planning documents** across 11 domains plus one enterprise package, with two `AGENTS.md` navigation files and one HTML prototype. The Markdown count including README and attribution is 81.
-- The repository also has an [AGENTS.md](AGENTS.md) navigation layer for AI agents; implementation prompts and skills live in SDF.
+- **77 planning documents** across 11 domains plus one enterprise package and one HTML prototype. The Markdown count including README and attribution is 79.
+- Agent navigation files are local-only and not versioned; implementation prompts and skills live in SDF.
 - Every document carries front-matter (`id`, `domain`, `tier`, `status`, `depends_on`, `feeds`, …) and a `## Completion Criteria` section.
 - The set validates cleanly: metadata, links and traceability all report **0 errors, 0 warnings**.
 - The R1 release plan records **Go (demonstration release)** as of 2026-12-18; the demo and its limits are in [09-release-ops/release-plan.md](09-release-ops/release-plan.md).
