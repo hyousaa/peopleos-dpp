@@ -4,7 +4,7 @@ title: API Specification — PeopleOS
 domain: 05-architecture
 tier: mandatory
 status: approved
-version: 1.8.0
+version: 1.9.0
 owner: architect
 contributors: [engineering-lead, qa-lead]
 created: 2026-11-26
@@ -83,6 +83,7 @@ REST over JSON, versioned in the path. The OpenAPI document generated from the c
 | API-044 | POST | `/leave-types` | Create a leave type; `409 LEAVE_TYPE_EXISTS` on duplicate name | `leave-policy:manage` |
 | API-045 | PATCH | `/leave-types/{id}` | Rename or change annual days | `leave-policy:manage` |
 | API-046 | DELETE | `/leave-types/{id}` | Soft-delete an unused type; `409 LEAVE_TYPE_IN_USE` when referenced | `leave-policy:manage` |
+| API-047 | GET | `/roles` | Roles with granted permission keys and user counts | `role:read` |
 
 Administrative endpoints (API-021 to API-037) follow the same scope predicate: the tenant comes from the session, never from the request body. Role and organisation administration is the Foundation surface. The reset flow uses a single-use token bound to one user, not an account identifier supplied by the caller.
 
