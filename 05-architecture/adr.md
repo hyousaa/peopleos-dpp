@@ -121,6 +121,23 @@ One record per irreversible-feeling decision. Each states context, decision, con
 
 **Reversal trigger.** The frontend is consumed by something other than this API, such as a mobile client or a partner integration that needs a shared contract package, or a second developer joins and the coordination cost of two repositories exceeds the coupling benefit. A reversal returns to a single repository; it does not remove the module boundaries.
 
+## ADR-0007 — Persistence SQL stays in repository adapters
+
+**Status** Accepted · **Date** 2026-12-19
+
+**Context.** ADR-0006 places ports between usecases and infrastructure. Two usecases still embed SQL directly: the `user_roles` insert in `user_admin.go` and the permissions select in `role_service.go`. Passing a transaction handle into a usecase made those statements compile, but it coupled business logic to PostgreSQL and bypassed the repository boundary that tenant and audit tests assume.
+
+**Decision.** Ports expose domain-level operations and usecases contain no SQL text. A statement needed by a usecase moves behind a port method implemented in the module's PostgreSQL adapter. The transaction handle stays in the usecase so a business change and its audit event still commit in one transaction.
+
+**Consequences.**
+
+- A new query changes a port and an adapter instead of one usecase line, so the change is slower but visible in the dependency direction.
+- Usecase tests no longer need a database to exercise SQL that was incidental to the rule being tested.
+- PostgreSQL-specific syntax is confined to adapters, where it can be reviewed against migrations.
+- A mock port can no longer be replaced by a raw query without failing `depguard` and this rule.
+
+**Reversal trigger.** A query language other than SQL becomes a persistence option and the port would need to express dialect-specific behaviour. Reversal does not remove the inward dependency rule of ADR-0006.
+
 ## Open architectural questions
 
 | Question | Owner | Needed by | Resolution |
