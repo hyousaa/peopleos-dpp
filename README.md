@@ -7,6 +7,7 @@ This repository contains the **planning documents** for that product, written ag
 - **77 documents** across 11 domains plus one enterprise package (76 Markdown, 1 manifest).
 - Every document carries front-matter (`id`, `domain`, `tier`, `status`, `depends_on`, `feeds`, …) and a `## Completion Criteria` section.
 - The set validates cleanly: metadata, links and traceability all report **0 errors, 0 warnings**.
+- The R1 release plan records **Go (demonstration release)** as of 2026-12-18; the demo and its limits are in [09-release-ops/release-plan.md](09-release-ops/release-plan.md).
 - One combined PDF with cover, table of contents and rendered diagrams: [`exports/peopleos-dpp.pdf`](exports/peopleos-dpp.pdf).
 
 ## What this product is

@@ -89,6 +89,10 @@ Every document originating in source 2 carries this note in its body. Nothing fr
 | DEC-050 | 2026-12-13 | The Roles & Permissions screen is read-only in R1: `GET /roles` (API-047) returns roles with permission keys and user counts; the screen renders the matrix and effective access without edit controls | Role editing is an API-supported operation but a matrix editor is its own interaction with optimistic state; showing a read-only matrix is honest, faking an editor is not | A later work item adds the matrix editor |
 | DEC-051 | 2026-12-13 | Notifications get a header bell with an unread count and a list with mark-read; delivery behaviour is unchanged (DEC-031) | The API already exists and the approval journeys create notifications, so the missing piece is only the surface. No push channel is claimed | Real-time delivery is required |
 
+| DEC-052 | 2026-12-13 | R1 is tagged `v1.0.0` in all four repositories at the demonstrated heads. A tag marks what was demonstrated; it is not a production release claim | Reviewers need an immutable name to refer to, and commits alone do not say "this is the version". The repositories stay independent, so each carries the tag | A defect is found and a v1.0.1 follows |
+| DEC-053 | 2026-12-13 | Portfolio screenshots live in `peopleos-sdf/assets/screens/`, generated from the running demo and referenced from the READMEs | The documents are the delivery evidence; screenshots belong with them rather than in the application repositories, whose READMEs link to them. Filenames name the screen and role so they are not mistaken for marketing renders | A screenshot set is hosted elsewhere |
+| DEC-054 | 2026-12-13 | GitHub release notes for the code repositories copy the facts recorded in BLD-002 and the QE handoff: revisions, checks, journeys, limits | Release notes are the page a reviewer reads first; inventing a claim there would contradict the evidence one click away. Copying keeps them honest and short | Release notes are generated from the build record |
+
 ## Open questions
 
 | Question | Owner | Needed by | Resolution |
