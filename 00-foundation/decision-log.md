@@ -4,7 +4,7 @@ title: Decision Log — PeopleOS
 domain: 00-foundation
 tier: mandatory
 status: approved
-version: 3.0.0
+version: 3.1.0
 owner: product-manager
 contributors: [architect, engineering-lead]
 created: 2026-11-26
@@ -108,6 +108,10 @@ Every document originating in source 2 carries this note in its body. Nothing fr
 | DEC-065 | 2026-12-19 | The Engineering Intake Manifest moves its pin from `4e7cf1f` to the DPP commit carrying DEC-063 and DEC-064. No requirement, API or data-model content changed, so engineering evidence and the R1 build are unaffected | The framework adoption and prototype are documentation changes; pinning them keeps the intake record traceable without pretending a requirement changed | The next requirement change moves the pin again |
 | DEC-066 | 2026-12-19 | `AGENTS.md` navigation files are local-only in all four PeopleOS repositories: untracked and ignored, and the versioned documents no longer count or link them | These files carry harness-local agent entry points, not product or delivery evidence. Versioning them makes clean clones carry local setup and leaves remote documents pointing at files that are deliberately absent | A shared cross-repository convention is adopted deliberately and versioned as such |
 | DEC-067 | 2026-12-19 | The API runtime connects as `peopleos_app`, which holds `SELECT` and `INSERT` on `audit_logs` and no `UPDATE`/`DELETE`; migrations and seed administration keep the owner role. This makes ADR-0005 enforced by the database rather than by application code | The earlier demo connection used the owner role, so the `REVOKE` grants in migration `0006` had no effect on runtime writes. A runtime role with restricted grants makes append-only audit a database guarantee and keeps schema changes with the owner | A second writer role is needed for a retention or archival job |
+
+| DEC-069 | 2026-12-19 | API JSON contract is test-enforced: list fields return `[]` never `null`, keys are lower snake_case, and `GET /audit-logs/verify` includes `unchained`. A contract test decodes responses into frontend-shaped structs | A role with no grants returned `null` and crashed the roles screen; the permission catalogue used capitalised keys while the UI read lowercase. Both were fixed, but only a contract test stops the next endpoint repeating them | The contract test needs extending to a new field |
+| DEC-070 | 2026-12-19 | A route-level error boundary wraps the routed screens inside the shell. A render failure shows a recoverable message and is logged; it does not blank the whole application | A single `null.length` exception previously produced a blank page with a console `PAGEERROR`. The boundary does not catch event-handler or rejected-query errors; those keep their existing error UI | A global monitoring sink is added |
+| DEC-071 | 2026-12-19 | The role journey deletes the role it creates in `afterEach` through the API, and the Playwright suite must pass twice consecutively on the same database without a reset | A leftover role from a failed run broke the next run and hid whether the UI was actually broken. Cleanup makes the journey repeatable and keeps the demo database honest | The suite moves to per-worker database isolation |
 
 ## Open questions
 
